@@ -7,6 +7,7 @@ type PaginationProps = {
   hasPrevPage: boolean;
   nextPage: null | number;
   page: number;
+  params?: Record<string, string | undefined>;
   pathname: string;
   prevPage: null | number;
   query?: string;
@@ -18,6 +19,7 @@ export function Pagination({
   hasPrevPage,
   nextPage,
   page,
+  params,
   pathname,
   prevPage,
   query,
@@ -35,7 +37,7 @@ export function Pagination({
       {hasPrevPage && prevPage ? (
         <Link
           className="pagination-link"
-          href={buildPaginationHref({ page: prevPage, pathname, query })}
+          href={buildPaginationHref({ page: prevPage, params, pathname, query })}
         >
           Previous
         </Link>
@@ -50,7 +52,7 @@ export function Pagination({
       {hasNextPage && nextPage ? (
         <Link
           className="pagination-link"
-          href={buildPaginationHref({ page: nextPage, pathname, query })}
+          href={buildPaginationHref({ page: nextPage, params, pathname, query })}
         >
           Next
         </Link>

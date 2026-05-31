@@ -101,9 +101,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    'start-here': StartHere;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'start-here': StartHereSelect<false> | StartHereSelect<true>;
   };
   locale: null;
   widgets: {
@@ -219,6 +221,7 @@ export interface Post {
   title: string;
   slug: string;
   excerpt: string;
+  type: 'essay' | 'case-study';
   content: {
     root: {
       type: string;
@@ -532,6 +535,7 @@ export interface PostsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   excerpt?: T;
+  type?: T;
   content?: T;
   coverImage?: T;
   status?: T;
@@ -686,6 +690,26 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Short tags naming the class of problems you solve (e.g. Distributed systems). Rendered as chips under the home headline.
+   */
+  focusAreas?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Concrete proof artifacts: talks, OSS, external publications, shipped outcomes.
+   */
+  highlights?:
+    | {
+        label: string;
+        url?: string | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   navigation?:
     | {
         label: string;
@@ -701,6 +725,11 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  personal?: {
+    heading?: string | null;
+    body?: string | null;
+    photos?: (string | Media)[] | null;
+  };
   seoDefaults?: {
     title?: string | null;
     description?: string | null;
@@ -708,6 +737,38 @@ export interface SiteSetting {
   };
   seoTitle?: string | null;
   seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "start-here".
+ */
+export interface StartHere {
+  id: string;
+  groups?:
+    | {
+        title: string;
+        description?: string | null;
+        items?:
+          | {
+              ref?:
+                | ({
+                    relationTo: 'posts';
+                    value: string | Post;
+                  } | null)
+                | ({
+                    relationTo: 'projects';
+                    value: string | Project;
+                  } | null);
+              externalUrl?: string | null;
+              note: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -727,6 +788,20 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  focusAreas?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  highlights?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        description?: T;
+        id?: T;
+      };
   navigation?:
     | T
     | {
@@ -742,6 +817,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         body?: T;
         id?: T;
       };
+  personal?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        photos?: T;
+      };
   seoDefaults?:
     | T
     | {
@@ -751,6 +833,30 @@ export interface SiteSettingsSelect<T extends boolean = true> {
       };
   seoTitle?: T;
   seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "start-here_select".
+ */
+export interface StartHereSelect<T extends boolean = true> {
+  groups?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        items?:
+          | T
+          | {
+              ref?: T;
+              externalUrl?: T;
+              note?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

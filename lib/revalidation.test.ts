@@ -9,6 +9,7 @@ import {
   getProjectRevalidationPaths,
   getRevalidationPathsForTarget,
   getSiteRevalidationPaths,
+  getStartHereRevalidationPaths,
   isRevalidationSecretValid,
   normalizeSlug,
 } from "./revalidation.ts";
@@ -91,9 +92,17 @@ describe("known path mapping", () => {
     ]);
   });
 
-  it("returns curated feed paths", () => {
+  it("returns curated notes paths", () => {
     assert.deepEqual(getCuratedLinkRevalidationPaths(), [
-      "/feed",
+      "/notes",
+      "/",
+      "/sitemap.xml",
+    ]);
+  });
+
+  it("returns start-here paths", () => {
+    assert.deepEqual(getStartHereRevalidationPaths(), [
+      "/start-here",
       "/",
       "/sitemap.xml",
     ]);
@@ -108,7 +117,8 @@ describe("known path mapping", () => {
       "/blog",
       "/rss.xml",
       "/projects",
-      "/feed",
+      "/notes",
+      "/start-here",
     ]);
   });
 });
@@ -123,13 +133,13 @@ describe("getRevalidationPathsForTarget", () => {
     ]);
 
     assert.deepEqual(getRevalidationPathsForTarget({ target: "curated-links" }), [
-      "/feed",
+      "/notes",
       "/",
       "/sitemap.xml",
     ]);
 
     assert.deepEqual(getRevalidationPathsForTarget({ target: "curated-link" }), [
-      "/feed",
+      "/notes",
       "/",
       "/sitemap.xml",
     ]);

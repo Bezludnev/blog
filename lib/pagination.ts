@@ -15,6 +15,7 @@ export type PaginatedResult<T> = {
 
 type PaginationHrefInput = {
   page: number;
+  params?: Record<string, string | undefined>;
   pathname: string;
   query?: string;
 };
@@ -71,6 +72,7 @@ export function isPageOutOfRange(
 
 export function buildPaginationHref({
   page,
+  params: additionalParams,
   pathname,
   query,
 }: PaginationHrefInput) {
@@ -78,6 +80,12 @@ export function buildPaginationHref({
 
   if (query?.trim()) {
     params.set("q", query.trim());
+  }
+
+  for (const [key, value] of Object.entries(additionalParams || {})) {
+    if (value?.trim()) {
+      params.set(key, value.trim());
+    }
   }
 
   if (page > 1) {

@@ -50,6 +50,44 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: "focusAreas",
+      type: "array",
+      admin: {
+        description:
+          "Short tags naming the class of problems you solve (e.g. Distributed systems). Rendered as chips under the home headline.",
+      },
+      fields: [
+        {
+          name: "label",
+          type: "text",
+          required: true,
+        },
+      ],
+    },
+    {
+      name: "highlights",
+      type: "array",
+      admin: {
+        description:
+          "Concrete proof artifacts: talks, OSS, external publications, shipped outcomes.",
+      },
+      fields: [
+        {
+          name: "label",
+          type: "text",
+          required: true,
+        },
+        {
+          name: "url",
+          type: "text",
+        },
+        {
+          name: "description",
+          type: "textarea",
+        },
+      ],
+    },
+    {
       name: "navigation",
       type: "array",
       fields: [
@@ -82,6 +120,26 @@ export const SiteSettings: GlobalConfig = {
           name: "body",
           type: "textarea",
           required: true,
+        },
+      ],
+    },
+    {
+      name: "personal",
+      type: "group",
+      fields: [
+        {
+          name: "heading",
+          type: "text",
+        },
+        {
+          name: "body",
+          type: "textarea",
+        },
+        {
+          name: "photos",
+          type: "upload",
+          relationTo: "media",
+          hasMany: true,
         },
       ],
     },

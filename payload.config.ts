@@ -13,6 +13,7 @@ import { Projects } from "./collections/Projects.ts";
 import { Comments } from "./collections/Comments.ts";
 import { Tags } from "./collections/Tags.ts";
 import { Users } from "./collections/Users.ts";
+import { StartHere } from "./globals/StartHere.ts";
 import { SiteSettings } from "./globals/SiteSettings.ts";
 
 const filename = fileURLToPath(import.meta.url);
@@ -57,7 +58,7 @@ export default buildConfig({
     url: databaseUri,
   }),
   editor: lexicalEditor(),
-  globals: [SiteSettings],
+  globals: [SiteSettings, StartHere],
   plugins: [
     vercelBlobStorage({
       enabled: Boolean(blobReadWriteToken),

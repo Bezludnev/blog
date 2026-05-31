@@ -5,11 +5,11 @@ const fallbackHeadline = "Personal engineering blog";
 const fallbackBio =
   "Personal engineering notes on software delivery, systems, and product engineering.";
 const fallbackNavigation: SiteNavigationItem[] = [
-  { label: "About", newTab: false, url: "/about" },
+  { label: "Start here", newTab: false, url: "/start-here" },
+  { label: "Writing", newTab: false, url: "/blog" },
   { label: "Projects", newTab: false, url: "/projects" },
-  { label: "Feed", newTab: false, url: "/feed" },
-  { label: "Blog", newTab: false, url: "/blog" },
-  { label: "Contact", newTab: false, url: "/contact" },
+  { label: "Notes", newTab: false, url: "/notes" },
+  { label: "About", newTab: false, url: "/about" },
 ];
 
 type OpenGraphImage = Media | string;
@@ -26,9 +26,37 @@ type NavigationInput = {
   url?: null | string;
 };
 
+type FocusAreaInput = {
+  label?: null | string;
+};
+
+type HighlightInput = {
+  description?: null | string;
+  label?: null | string;
+  url?: null | string;
+};
+
 type ProfileSectionInput = {
   body?: null | string;
   title?: null | string;
+};
+
+type PersonalInput = {
+  body?: null | string;
+  heading?: null | string;
+  photos?: Array<Media | null | string> | null;
+};
+
+export type Highlight = {
+  description?: string;
+  label: string;
+  url?: string;
+};
+
+export type Personal = {
+  body?: string;
+  heading?: string;
+  photos: Media[];
 };
 
 export type SiteNavigationItem = {
@@ -51,7 +79,10 @@ export type ProfileSection = {
 type SiteSettingsFallbackInput = Partial<
   Pick<SiteSetting, "bio" | "headline" | "name" | "seoDescription" | "seoTitle">
 > & {
+  focusAreas?: FocusAreaInput[] | null;
+  highlights?: HighlightInput[] | null;
   navigation?: NavigationInput[] | null;
+  personal?: PersonalInput | null;
   profileSections?: ProfileSectionInput[] | null;
   seoDefaults?: SeoDefaultsInput | null;
 };
@@ -66,6 +97,10 @@ function valueOrFallback(value: null | string | undefined, fallback: string) {
 
 function isAdminNavigationUrl(url: string) {
   return url === "/admin" || url.startsWith("/admin/");
+}
+
+function isPopulatedMedia(value: Media | null | string): value is Media {
+  return typeof value === "object" && value !== null;
 }
 
 export async function getSiteSettings() {
@@ -132,6 +167,40 @@ export function getSiteSeoDefaults(
   };
 }
 
+export function getFocusAreas(settings: SiteSettingsFallbackInput): string[] {
+  return (settings.focusAreas || [])
+    .map((item) => item.label?.trim())
+    .filter((label): label is string => Boolean(label));
+}
+
+export function getHighlights(
+  settings: SiteSettingsFallbackInput,
+): Highlight[] {
+  return (settings.highlights || [])
+    .map<Highlight | null>((item) => {
+      const label = item.label?.trim();
+
+      if (!label) {
+        return null;
+      }
+
+      const highlight: Highlight = { label };
+      const description = item.description?.trim();
+      const url = item.url?.trim();
+
+      if (description) {
+        highlight.description = description;
+      }
+
+      if (url) {
+        highlight.url = url;
+      }
+
+      return highlight;
+    })
+    .filter((item): item is Highlight => item !== null);
+}
+
 export function getProfileSections(
   settings: SiteSettingsFallbackInput,
 ): ProfileSection[] {
@@ -147,4 +216,19 @@ export function getProfileSections(
       return { body, title };
     })
     .filter((section): section is ProfileSection => section !== null);
+}
+
+export function getPersonal(settings: SiteSettingsFallbackInput): Personal | null {
+  const heading = settings.personal?.heading?.trim() || undefined;
+  const body = settings.personal?.body?.trim() || undefined;
+
+  if (!heading && !body) {
+    return null;
+  }
+
+  return {
+    body,
+    heading,
+    photos: (settings.personal?.photos || []).filter(isPopulatedMedia),
+  };
 }

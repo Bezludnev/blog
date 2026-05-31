@@ -7,6 +7,11 @@ import { SiteHeader } from "@/components/site-header";
 import { getPublishedCuratedLinksPage } from "@/lib/curated-links";
 import { isPageOutOfRange, normalizePageParam } from "@/lib/pagination";
 import { canonicalUrl } from "@/lib/seo";
+import {
+  getSiteName,
+  getSiteSeoDefaults,
+  getSiteSettings,
+} from "@/lib/site-settings";
 
 type Args = {
   searchParams: Promise<{
@@ -14,22 +19,29 @@ type Args = {
   }>;
 };
 
-export const metadata: Metadata = {
-  title: "Feed | Personal Engineering Blog",
-  description: "Articles, videos, tools, and repositories worth saving.",
-  alternates: {
-    canonical: canonicalUrl("/feed"),
-  },
-  openGraph: {
-    title: "Feed | Personal Engineering Blog",
-    description: "Articles, videos, tools, and repositories worth saving.",
-    url: canonicalUrl("/feed"),
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const siteName = getSiteName(settings);
+  const seo = getSiteSeoDefaults(settings);
+  const title = `Notes | ${siteName}`;
+
+  return {
+    title,
+    description: seo.description,
+    alternates: {
+      canonical: canonicalUrl("/notes"),
+    },
+    openGraph: {
+      title,
+      description: seo.description,
+      url: canonicalUrl("/notes"),
+    },
+  };
+}
 
 export const revalidate = 3600;
 
-export default async function FeedPage({ searchParams }: Args) {
+export default async function NotesPage({ searchParams }: Args) {
   const { page: pageParam } = await searchParams;
   const page = normalizePageParam(pageParam);
   const linksPage = await getPublishedCuratedLinksPage({ page });
@@ -42,7 +54,7 @@ export default async function FeedPage({ searchParams }: Args) {
     <div className="site-page">
       <SiteHeader />
       <main className="site-main" data-page>
-        <h1 className="page-title">Feed</h1>
+        <h1 className="page-title">Notes</h1>
         <p className="page-lede">
           Articles, videos, tools, and repositories worth saving.
         </p>
@@ -62,7 +74,7 @@ export default async function FeedPage({ searchParams }: Args) {
           hasPrevPage={linksPage.hasPrevPage}
           nextPage={linksPage.nextPage}
           page={linksPage.page}
-          pathname="/feed"
+          pathname="/notes"
           prevPage={linksPage.prevPage}
           totalPages={linksPage.totalPages}
         />
