@@ -96,7 +96,11 @@ export function getCommentRevalidationPaths(postSlug: unknown) {
 }
 
 export function getCuratedLinkRevalidationPaths() {
-  return ["/feed", "/", "/sitemap.xml"];
+  return ["/notes", "/", "/sitemap.xml"];
+}
+
+export function getStartHereRevalidationPaths() {
+  return ["/start-here", "/", "/sitemap.xml"];
 }
 
 export function getAllRevalidationPaths() {
@@ -105,6 +109,7 @@ export function getAllRevalidationPaths() {
     ...getPostRevalidationPaths(),
     ...getProjectRevalidationPaths(),
     ...getCuratedLinkRevalidationPaths(),
+    ...getStartHereRevalidationPaths(),
   ]);
 }
 

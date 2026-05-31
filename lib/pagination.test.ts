@@ -85,6 +85,18 @@ describe("buildPaginationHref", () => {
     );
   });
 
+  it("preserves additional filter params", () => {
+    assert.equal(
+      buildPaginationHref({
+        page: 2,
+        pathname: "/blog",
+        params: { type: "case-study" },
+        query: "payload cms",
+      }),
+      "/blog?q=payload+cms&type=case-study&page=2",
+    );
+  });
+
   it("builds tag pagination URLs", () => {
     assert.equal(
       buildPaginationHref({ page: 3, pathname: "/tags/payload" }),

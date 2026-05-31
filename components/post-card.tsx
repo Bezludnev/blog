@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { getPostTypeLabel } from "@/lib/post-type";
 import { MediaImage } from "./media-image";
 import type { Post, Tag } from "../payload-types";
 
@@ -27,7 +28,9 @@ export function PostCard({ post }: { post: Post }) {
         media={post.coverImage}
         sizes="(min-width: 768px) 720px, 100vw"
       />
-      <p className="meta-copy">{formatDate(post.publishedAt)}</p>
+      <p className="meta-copy">
+        {getPostTypeLabel(post.type)} - {formatDate(post.publishedAt)}
+      </p>
       <h2 className="card-title mt-2">
         <Link className="title-link" href={`/blog/${post.slug}`}>
           {post.title}

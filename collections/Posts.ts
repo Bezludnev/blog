@@ -46,6 +46,16 @@ export const Posts: CollectionConfig = {
       required: true,
     },
     {
+      name: "type",
+      type: "select",
+      required: true,
+      defaultValue: "essay",
+      options: [
+        { label: "Essay", value: "essay" },
+        { label: "Case Study", value: "case-study" },
+      ],
+    },
+    {
       name: "content",
       type: "richText",
       editor: lexicalEditor({
