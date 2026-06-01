@@ -39,7 +39,9 @@ test("public CMS pages render and navigate from the shared header", async ({
   await expect(slideTabs).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(slideTabs).toHaveCSS("display", "flex");
   await expect(slideCursor).toHaveCSS("opacity", "0");
-  await expect(page.getByRole("link", { name: "Read the blog" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Read the writing" }),
+  ).toBeVisible();
   await expect
     .poll(async () =>
       navigation.evaluate((element) => {
@@ -74,7 +76,7 @@ test("public CMS pages render and navigate from the shared header", async ({
     )
     .toBeGreaterThan(0);
 
-  await page.getByRole("link", { name: "Read the blog" }).hover();
+  await page.getByRole("link", { name: "Read the writing" }).hover();
   await expect(slideCursor).toHaveCSS("opacity", "0");
 
   await blogLink.click();
@@ -94,7 +96,7 @@ test("public CMS pages render and navigate from the shared header", async ({
   await navigation.getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole("heading", { name: "About" })).toBeVisible();
-  await expect(page.locator(".about-grid")).toBeVisible();
+  await expect(page.locator(".about-hero")).toBeVisible();
   await expect(
     page.getByRole("link", { name: "View projects" }),
   ).toBeVisible();

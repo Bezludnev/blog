@@ -270,6 +270,24 @@ export function getPortrait(settings: SiteSetting): Media | null {
   return getMediaUrl(settings.portrait) ? (settings.portrait as Media) : null;
 }
 
+export function getBannerImage(settings: SiteSetting): Media | null {
+  return getMediaUrl(settings.bannerImage)
+    ? (settings.bannerImage as Media)
+    : null;
+}
+
+export function getBannerEyebrow(settings: SiteSetting): string {
+  return cleanString(settings.bannerEyebrow) ?? "Get to know";
+}
+
+export function getBannerHeading(settings: SiteSetting): string {
+  return cleanString(settings.bannerHeading) ?? `Meet ${getSiteName(settings)}`;
+}
+
+export function getStoryImage(settings: SiteSetting): Media | null {
+  return getMediaUrl(settings.storyImage) ? (settings.storyImage as Media) : null;
+}
+
 export function getPersonal(settings: SiteSettingsFallbackInput): Personal | null {
   const personal = settings.personal;
   if (!personal) {

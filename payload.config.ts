@@ -38,6 +38,7 @@ if (isVercel && !blobReadWriteToken) {
 
 export default buildConfig({
   admin: {
+    suppressHydrationWarning: true,
     user: "users",
     importMap: {
       baseDir: path.resolve(dirname),

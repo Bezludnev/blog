@@ -731,6 +731,22 @@ export interface SiteSetting {
     photos?: (string | Media)[] | null;
   };
   portrait?: (string | null) | Media;
+  /**
+   * Full-bleed banner background on /about. Optional — falls back to an accent gradient.
+   */
+  bannerImage?: (string | null) | Media;
+  /**
+   * Small label above the banner heading. Default: 'Get to know'.
+   */
+  bannerEyebrow?: string | null;
+  /**
+   * Banner headline. Default: 'Meet {name}'.
+   */
+  bannerHeading?: string | null;
+  /**
+   * Photo shown in the 'My story' split. Optional.
+   */
+  storyImage?: (string | null) | Media;
   bioLong?: string | null;
   currentFocus?: string | null;
   howIWork?:
@@ -848,6 +864,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         photos?: T;
       };
   portrait?: T;
+  bannerImage?: T;
+  bannerEyebrow?: T;
+  bannerHeading?: T;
+  storyImage?: T;
   bioLong?: T;
   currentFocus?: T;
   howIWork?:

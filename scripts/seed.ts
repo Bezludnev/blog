@@ -232,44 +232,70 @@ async function seed() {
   await payload.updateGlobal({
     slug: "site-settings",
     data: {
-      name: "Engineer",
+      name: "Dmitrii Bezludnev",
       headline:
-        "I build and stabilize the platforms other teams ship on.",
-      bio: "I'm a software engineer focused on the systems layer — the infrastructure, tooling, and reliability work that lets product teams move fast without breaking in production. This is placeholder copy: edit it in the admin panel to make it yours.",
-      contactEmail: "hello@example.com",
+        "Software engineer building systems that stay understandable as they grow.",
+      bio: "I work across architecture, developer workflows, reliability, and AI-assisted tooling. I like turning ambiguous problems into maintainable systems and clear decisions — then writing down what I learned.",
+      bioLong:
+        "I care about the systems layer of software — the architecture, tooling, and reliability work that lets a team keep moving without breaking in production. My instinct is to start from how something fails, reduce the chaos around it, and leave the system more understandable than I found it.\n\nA lot of the job is communication as much as code: writing the decision down, naming the trade-off, and making the next person's work easier. I'm genuinely curious about AI as an engineering tool — not as hype, but as another way to take friction out of real work.\n\nI write here to think in public — case studies from real work, short technical notes, and experiments with tooling, performance, and developer experience.",
+      currentFocus:
+        "AI-assisted developer tooling and keeping systems understandable as they grow.",
+      lookingFor:
+        "Open to roles and collaborations where I can turn ambiguous engineering problems into maintainable systems and a clearer developer experience.",
+      contactEmail: "bezludnev@gmail.com",
       socialLinks: [
         { label: "GitHub", url: "https://github.com/example" },
         { label: "LinkedIn", url: "https://www.linkedin.com/in/example" },
       ],
       focusAreas: [
-        { label: "Distributed systems" },
-        { label: "Developer tooling" },
+        { label: "Architecture" },
         { label: "Reliability" },
+        { label: "Developer tooling" },
+        { label: "AI-assisted tooling" },
       ],
-      highlights: [
+      howIWork: [
         {
-          label: "Cut a core service's p99 latency by 60%",
-          description: "Re-architected the hot path and the caching layer.",
+          point: "I start from the failure modes and work backward.",
+          competency: "systems thinking",
         },
         {
-          label: "Spoke at an internal platform engineering summit",
-          url: "https://example.com/talk",
-          description: "On designing tooling teams actually adopt.",
+          point:
+            "I'd rather ship a boring system that survives a bad day than a clever one that surprises everyone at 3am.",
+          competency: "reliability",
         },
         {
-          label: "Maintainer of an open-source observability starter",
-          url: "https://github.com/example/observability-starter",
+          point:
+            "I treat writing and explaining decisions as part of the engineering, not an afterthought.",
+          competency: "communication",
+        },
+        {
+          point: "I reach for automation and small, sharp tools before heroics.",
+          competency: "developer tooling",
+        },
+        {
+          point: "I use AI as an engineering instrument, with judgment — not as hype.",
+          competency: "AI-assisted work",
         },
       ],
-      profileSections: [
+      strengths: [
+        { text: "Untangling a complex system, reducing chaos, and raising clarity." },
         {
-          title: "How I work",
-          body: "I start from the failure modes and work backward. I'd rather ship a boring system that survives a bad day than a clever one that surprises everyone at 3am.",
+          text: "Ambiguous problems where the first job is figuring out what's actually being asked.",
+        },
+        {
+          text: "Improving developer workflows and the quality of decisions, not just the code.",
         },
       ],
+      notForMe: [
+        { text: "Environments where engineering is driven by noise and constant ad-hoc fixes." },
+        { text: "Teams with no ownership, where nothing is allowed to become understandable." },
+        { text: "Cleverness for its own sake over systems that survive a bad day." },
+      ],
+      bannerEyebrow: "Get to know",
+      bannerHeading: "Meet Dmitrii",
       personal: {
-        heading: "Beyond engineering",
-        body: "Away from the keyboard I'm usually outdoors, behind a camera, or losing to my cat in a staring contest. This is placeholder copy for the human layer — swap in your own.",
+        heading: "Outside work",
+        body: "Outside work I'm married, I photograph ordinary city life, and I feed the street cats in my neighborhood. Small, consistent good things keep me steady when the work gets hard.",
       },
     },
   });

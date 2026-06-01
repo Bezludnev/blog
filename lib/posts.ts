@@ -279,3 +279,21 @@ export async function getRecentPublishedPostsForFeed(limit = 20) {
 
   return result.docs as Post[];
 }
+
+export async function getRecentPostsForCards(limit = 2) {
+  const payload = await getPayloadClient();
+
+  const result = await payload.find({
+    collection: "posts",
+    depth: 1,
+    limit,
+    sort: "-publishedAt",
+    where: {
+      status: {
+        equals: "published",
+      },
+    },
+  });
+
+  return result.docs as Post[];
+}

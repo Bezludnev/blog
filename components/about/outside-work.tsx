@@ -2,6 +2,7 @@ import type { Media } from "@/payload-types";
 
 import { MediaImage } from "@/components/media-image";
 
+import { FloatCard } from "./float-card";
 import { Parallax } from "./parallax";
 
 type Props = {
@@ -17,8 +18,10 @@ export function OutsideWork({ body, heading, photos }: Props) {
 
   return (
     <div className="about-outside">
-      <h2 className="about-section-title">{heading ?? "Outside work"}</h2>
-      {body ? <p className="about-section-body">{body}</p> : null}
+      <FloatCard className="about-outside-text" lift={4}>
+        <h2 className="about-section-title">{heading ?? "Outside work"}</h2>
+        {body ? <p className="about-section-body">{body}</p> : null}
+      </FloatCard>
       {photos.length > 0 ? (
         <div className="about-outside-photos">
           {photos.map((photo, index) => {
