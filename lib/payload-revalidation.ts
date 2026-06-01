@@ -14,6 +14,7 @@ import {
   getPostRevalidationPaths,
   getProjectRevalidationPaths,
   getSiteRevalidationPaths,
+  getStartHereRevalidationPaths,
 } from "./revalidation";
 
 function runRevalidation(paths: string[]) {
@@ -159,6 +160,14 @@ export const revalidateSiteSettingsAfterChange: GlobalAfterChangeHook = ({
   doc,
 }) => {
   runRevalidation(getSiteRevalidationPaths());
+
+  return doc;
+};
+
+export const revalidateStartHereAfterChange: GlobalAfterChangeHook = ({
+  doc,
+}) => {
+  runRevalidation(getStartHereRevalidationPaths());
 
   return doc;
 };

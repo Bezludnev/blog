@@ -638,6 +638,12 @@ body {
     border-radius: 8px;
   }
 
+  .personal-gallery {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
   .card-item {
     border-bottom: 1px solid var(--line);
     padding: 2rem 0;
@@ -715,6 +721,21 @@ body {
     @apply flex flex-wrap gap-2;
   }
 
+  .focus-areas {
+    @apply flex flex-wrap gap-2;
+    list-style: none;
+    padding: 0;
+  }
+
+  .focus-area-chip {
+    @apply inline-flex items-center px-2.5 py-1 text-xs;
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--site-accent) 20%, var(--line));
+    border-radius: 999px;
+    color: var(--site-foreground);
+    font-weight: 800;
+  }
+
   .tag-pill {
     @apply inline-flex items-center px-2.5 py-1 text-xs;
     background: var(--accent-soft);
@@ -734,6 +755,12 @@ body {
     border-color: var(--site-accent);
     color: var(--accent-contrast);
     transform: translateY(-1px);
+  }
+
+  .tag-pill[aria-current="page"] {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    color: var(--accent-contrast);
   }
 
   .comments-section {

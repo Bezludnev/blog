@@ -7,6 +7,7 @@ import { PostViewTracker } from "@/components/post-view-tracker";
 import { RichText } from "@/components/rich-text";
 import { SiteHeader } from "@/components/site-header";
 import { getMediaUrl } from "@/lib/media";
+import { getPostTypeLabel } from "@/lib/post-type";
 import { getPublishedPostBySlug } from "@/lib/posts";
 import { canonicalUrl } from "@/lib/seo";
 import type { Post, Tag } from "@/payload-types";
@@ -68,6 +69,7 @@ export default async function BlogPostPage({ params }: Args) {
   const tags = getTags(post);
   const date = formatDate(post.publishedAt);
   const readingTime = formatReadingTime(post.readingTime);
+  const typeLabel = getPostTypeLabel(post.type);
 
   return (
     <div className="site-page">
@@ -77,7 +79,7 @@ export default async function BlogPostPage({ params }: Args) {
         <article className="blog-detail-shell">
           <header className="blog-detail-hero">
             <p className="meta-copy">
-              {readingTime ? `${date} / ${readingTime}` : date}
+              {typeLabel} - {readingTime ? `${date} / ${readingTime}` : date}
             </p>
             <h1 className="page-title mt-3">
               {post.title}
@@ -116,6 +118,10 @@ export default async function BlogPostPage({ params }: Args) {
             >
               <h2 className="blog-detail-sidebar-title">Article details</h2>
               <dl className="blog-detail-facts">
+                <div>
+                  <dt>Type</dt>
+                  <dd>{typeLabel}</dd>
+                </div>
                 <div>
                   <dt>Published</dt>
                   <dd>{date}</dd>

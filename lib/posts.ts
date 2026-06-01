@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Where } from "payload";
 
 import type { Post, Tag } from "../payload-types";
 import {
@@ -7,12 +8,14 @@ import {
   paginateItems,
 } from "./pagination";
 import { getPayloadClient } from "./payload";
+import { buildPostTypeWhere, normalizePostType } from "./post-type.ts";
 import { postMatchesSearch } from "./search";
 
 type PublishedPostsPageInput = {
   limit?: number;
   page?: number;
   query?: string;
+  type?: string;
 };
 
 type PublishedPostsByTagPageInput = {
@@ -50,9 +53,30 @@ export async function getPublishedPostsPage({
   limit = BLOG_POSTS_PER_PAGE,
   page = 1,
   query = "",
+  type,
 }: PublishedPostsPageInput = {}): Promise<PaginatedResult<Post>> {
   const payload = await getPayloadClient();
   const normalizedQuery = query.trim();
+  const normalizedType = normalizePostType(type);
+  const typeWhere = normalizedType
+    ? buildPostTypeWhere(normalizedType)
+    : undefined;
+  const where: Where = normalizedType
+    ? {
+        and: [
+          {
+            status: {
+              equals: "published",
+            },
+          },
+          typeWhere as Where,
+        ],
+      }
+    : {
+        status: {
+          equals: "published",
+        },
+      };
 
   if (!normalizedQuery) {
     const result = await payload.find({
@@ -61,11 +85,7 @@ export async function getPublishedPostsPage({
       limit,
       page,
       sort: "-publishedAt",
-      where: {
-        status: {
-          equals: "published",
-        },
-      },
+      where,
     });
 
     return {
@@ -89,9 +109,11 @@ export async function getPublishedPostsPage({
     },
   });
 
-  const matches = (result.docs as Post[]).filter((post) =>
-    postMatchesSearch(post, normalizedQuery),
-  );
+  const matches = (result.docs as Post[])
+    .filter((post) => postMatchesSearch(post, normalizedQuery))
+    .filter(
+      (post) => !normalizedType || (post.type ?? "essay") === normalizedType,
+    );
 
   return paginateItems(matches, page, limit);
 }

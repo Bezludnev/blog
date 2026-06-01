@@ -5,9 +5,10 @@ import { NewsletterForm } from "./newsletter-form";
 
 const SITEMAP_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/blog", label: "Blog" },
+  { href: "/start-here", label: "Start here" },
+  { href: "/blog", label: "Writing" },
   { href: "/projects", label: "Projects" },
-  { href: "/feed", label: "Feed" },
+  { href: "/notes", label: "Notes" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

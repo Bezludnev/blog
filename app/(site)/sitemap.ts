@@ -28,11 +28,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
     },
     {
+      url: absoluteUrl("/start-here"),
+      lastModified: now,
+    },
+    {
       url: absoluteUrl("/contact"),
       lastModified: now,
     },
     {
-      url: absoluteUrl("/feed"),
+      url: absoluteUrl("/notes"),
       lastModified: now,
     },
     {

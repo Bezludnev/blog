@@ -7,6 +7,7 @@ import { Pagination } from "@/components/pagination";
 import { PostCard } from "@/components/post-card";
 import { SiteHeader } from "@/components/site-header";
 import { isPageOutOfRange, normalizePageParam } from "@/lib/pagination";
+import { buildPostTypeFilterHref, normalizePostType } from "@/lib/post-type";
 import { getPublishedPostsPage } from "@/lib/posts";
 import { normalizeSearchQuery } from "@/lib/search";
 import { canonicalUrl } from "@/lib/seo";
@@ -15,12 +16,13 @@ type Args = {
   searchParams: Promise<{
     page?: string | string[];
     q?: string | string[];
+    type?: string | string[];
   }>;
 };
 
 export const metadata: Metadata = {
-  title: "Blog | Personal Engineering Blog",
-  description: "Published notes from this personal engineering blog.",
+  title: "Writing | Personal Engineering Blog",
+  description: "Published writing from this personal engineering blog.",
   alternates: {
     canonical: canonicalUrl("/blog"),
     types: {
@@ -28,8 +30,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Blog | Personal Engineering Blog",
-    description: "Published notes from this personal engineering blog.",
+    title: "Writing | Personal Engineering Blog",
+    description: "Published writing from this personal engineering blog.",
     url: canonicalUrl("/blog"),
   },
 };
@@ -37,10 +39,13 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function BlogPage({ searchParams }: Args) {
-  const { page: pageParam, q } = await searchParams;
+  const { page: pageParam, q, type: typeParam } = await searchParams;
   const query = normalizeSearchQuery(q);
   const page = normalizePageParam(pageParam);
-  const postsPage = await getPublishedPostsPage({ page, query });
+  const type = normalizePostType(
+    Array.isArray(typeParam) ? typeParam[0] : typeParam,
+  );
+  const postsPage = await getPublishedPostsPage({ page, query, type });
 
   if (isPageOutOfRange(page, postsPage.totalPages, postsPage.totalDocs)) {
     notFound();
@@ -50,11 +55,34 @@ export default async function BlogPage({ searchParams }: Args) {
     <div className="site-page">
       <SiteHeader />
       <main className="site-main" data-page>
-        <h1 className="page-title">Blog</h1>
+        <h1 className="page-title">Writing</h1>
         <p className="page-lede">
-          Published notes from the CMS.
+          Essays and case studies from the CMS.
         </p>
-        <BlogSearch initialQuery={query} />
+        <div className="tag-row mt-6">
+          <Link
+            aria-current={type ? undefined : "page"}
+            className="tag-pill"
+            href={buildPostTypeFilterHref(undefined, query)}
+          >
+            All
+          </Link>
+          <Link
+            aria-current={type === "essay" ? "page" : undefined}
+            className="tag-pill"
+            href={buildPostTypeFilterHref("essay", query)}
+          >
+            Essays
+          </Link>
+          <Link
+            aria-current={type === "case-study" ? "page" : undefined}
+            className="tag-pill"
+            href={buildPostTypeFilterHref("case-study", query)}
+          >
+            Case studies
+          </Link>
+        </div>
+        <BlogSearch initialQuery={query} type={type} />
         {query ? (
           <div className="search-summary">
             <p>
@@ -82,6 +110,7 @@ export default async function BlogPage({ searchParams }: Args) {
           hasPrevPage={postsPage.hasPrevPage}
           nextPage={postsPage.nextPage}
           page={postsPage.page}
+          params={{ type }}
           pathname="/blog"
           prevPage={postsPage.prevPage}
           query={query}
