@@ -753,17 +753,6 @@ export interface SiteSetting {
       }[]
     | null;
   lookingFor?: string | null;
-  focusAreas?:
-    | {
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
-  personal?: {
-    heading?: string | null;
-    body?: string | null;
-    photos?: (string | Media)[] | null;
-  };
   seoDefaults?: {
     title?: string | null;
     description?: string | null;
@@ -881,19 +870,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   lookingFor?: T;
-  focusAreas?:
-    | T
-    | {
-        label?: T;
-        id?: T;
-      };
-  personal?:
-    | T
-    | {
-        heading?: T;
-        body?: T;
-        photos?: T;
-      };
   seoDefaults?:
     | T
     | {

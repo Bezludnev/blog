@@ -6,14 +6,12 @@ import {
   getBioLong,
   getCurrentFocus,
   getFocusAreas,
+  getHighlights,
   getHowIWork,
   getLookingFor,
   getNotForMe,
   getPersonal,
   getPortrait,
-  getFocusAreas,
-  getHighlights,
-  getPersonal,
   getProfileSections,
   getSiteBio,
   getSiteHeadline,
@@ -65,15 +63,15 @@ describe("site settings fallbacks", () => {
     ]);
   });
 
-    it("falls back to the current static navigation when empty", () => {
-        assert.deepEqual(getSiteNavigation({ navigation: [] }), [
-            { label: "About", newTab: false, url: "/about" },
-            { label: "Projects", newTab: false, url: "/projects" },
-            { label: "Feed", newTab: false, url: "/feed" },
-            { label: "Blog", newTab: false, url: "/blog" },
-            { label: "Contact", newTab: false, url: "/contact" },
-        ]);
-    });
+  it("falls back to the current static navigation when empty", () => {
+    assert.deepEqual(getSiteNavigation({ navigation: [] }), [
+      { label: "About", newTab: false, url: "/about" },
+      { label: "Projects", newTab: false, url: "/projects" },
+      { label: "Feed", newTab: false, url: "/feed" },
+      { label: "Blog", newTab: false, url: "/blog" },
+      { label: "Contact", newTab: false, url: "/contact" },
+    ]);
+  });
   it("does not render public links to the admin route", () => {
     const homeSource = readFileSync(
       new URL("../app/(site)/page.tsx", import.meta.url),
@@ -176,6 +174,7 @@ describe("site settings fallbacks", () => {
         createdAt: "2026-05-31T00:00:00.000Z",
         id: "media-1",
         updatedAt: "2026-05-31T00:00:00.000Z",
+        url: "/desk.jpg",
       };
 
       assert.deepEqual(
@@ -194,23 +193,24 @@ describe("site settings fallbacks", () => {
       );
     });
 
-    it("returns null when heading and body are empty", () => {
-      assert.equal(
+    it("can return a photo-only personal layer", () => {
+      const photo = {
+        alt: "Desk",
+        createdAt: "2026-05-31T00:00:00.000Z",
+        id: "media-1",
+        updatedAt: "2026-05-31T00:00:00.000Z",
+        url: "/desk.jpg",
+      };
+
+      assert.deepEqual(
         getPersonal({
           personal: {
             body: " ",
             heading: "",
-            photos: [
-              {
-                alt: "Desk",
-                createdAt: "2026-05-31T00:00:00.000Z",
-                id: "media-1",
-                updatedAt: "2026-05-31T00:00:00.000Z",
-              },
-            ],
+            photos: [photo],
           },
         }),
-        null,
+        { body: null, heading: null, photos: [photo] },
       );
     });
   });
@@ -271,16 +271,6 @@ describe("about dossier helpers", () => {
     assert.equal(getPortrait({ portrait: media } as never), media);
     assert.equal(getPortrait({ portrait: "1" } as never), null);
     assert.equal(getPortrait({} as never), null);
-  });
-
-  it("getFocusAreas trims labels and drops empties", () => {
-    assert.deepEqual(
-      getFocusAreas({
-        focusAreas: [{ label: " Reliability " }, { label: " " }],
-      } as never),
-      ["Reliability"],
-    );
-    assert.deepEqual(getFocusAreas({} as never), []);
   });
 
   it("getPersonal returns normalized heading/body/photos or null", () => {

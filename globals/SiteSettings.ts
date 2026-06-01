@@ -198,37 +198,6 @@ export const SiteSettings: GlobalConfig = {
       type: "textarea",
     },
     {
-      name: "focusAreas",
-      type: "array",
-      fields: [
-        {
-          name: "label",
-          type: "text",
-          required: true,
-        },
-      ],
-    },
-    {
-      name: "personal",
-      type: "group",
-      fields: [
-        {
-          name: "heading",
-          type: "text",
-        },
-        {
-          name: "body",
-          type: "textarea",
-        },
-        {
-          name: "photos",
-          type: "upload",
-          relationTo: "media",
-          hasMany: true,
-        },
-      ],
-    },
-    {
       name: "seoDefaults",
       type: "group",
       fields: [

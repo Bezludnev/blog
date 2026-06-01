@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { MediaImage } from "@/components/media-image";
 import { AboutHero } from "@/components/about/about-hero";
 import { HowIWork } from "@/components/about/how-i-work";
 import { OnThisPage } from "@/components/about/on-this-page";
@@ -14,9 +13,6 @@ import { getFeaturedProjects } from "@/lib/projects";
 import { getRecentPublishedPostsForFeed } from "@/lib/posts";
 import { canonicalUrl } from "@/lib/seo";
 import {
-  getHighlights,
-  getPersonal,
-  getProfileSections,
   getBioLong,
   getCurrentFocus,
   getFocusAreas,
@@ -29,7 +25,6 @@ import {
   getSiteHeadline,
   getSiteName,
   getSiteSeoDefaults,
-  getSiteName,
   getSiteSettings,
   getStrengths,
 } from "@/lib/site-settings";
@@ -65,10 +60,6 @@ export default async function AboutPage() {
 
   const name = getSiteName(settings);
   const headline = getSiteHeadline(settings);
-  const bio = getSiteBio(settings);
-  const profileSections = getProfileSections(settings);
-  const highlights = getHighlights(settings);
-  const personal = getPersonal(settings);
   const portrait = getPortrait(settings);
   const focusAreas = getFocusAreas(settings);
   const currentFocus = getCurrentFocus(settings);
@@ -110,57 +101,6 @@ export default async function AboutPage() {
       <SiteHeader />
       <main className="site-main" data-page>
         <h1 className="page-title">About</h1>
-        <p className="body-copy mt-4 max-w-3xl text-xl leading-8">
-          {headline}
-        </p>
-        <div className="content-panel mt-8">
-          <p className="muted-copy max-w-3xl whitespace-pre-line leading-8">
-            {bio}
-          </p>
-          <SocialLinks links={settings.socialLinks} />
-          {profileSections.length > 0 ? (
-            <div className="mt-8 space-y-6">
-              {profileSections.map((section) => (
-                <section key={section.title}>
-                  <h2 className="profile-section-title">
-                    {section.title}
-                  </h2>
-                  <p className="muted-copy mt-3 whitespace-pre-line leading-8">
-                    {section.body}
-                  </p>
-                </section>
-              ))}
-            </div>
-          ) : null}
-          {highlights.length > 0 ? (
-            <section className="mt-10">
-              <h2 className="profile-section-title">Selected highlights</h2>
-              <ul className="highlights-list mt-4 space-y-3">
-                {highlights.map((highlight) => (
-                  <li key={`${highlight.label}-${highlight.url ?? ""}`}>
-                    {highlight.url ? (
-                      <a
-                        className="text-link"
-                        href={highlight.url}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        {highlight.label}
-                      </a>
-                    ) : (
-                      <span className="font-medium">{highlight.label}</span>
-                    )}
-                    {highlight.description ? (
-                      <span className="muted-copy">
-                        {" - "}
-                        {highlight.description}
-                      </span>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
         <AboutHero
           currentFocus={currentFocus}
           focusAreas={focusAreas}
@@ -215,48 +155,17 @@ export default async function AboutPage() {
                 </p>
               </Reveal>
             ) : null}
+            {personal ? (
+              <Reveal as="section" className="about-section" id="outside">
+                <OutsideWork
+                  body={personal.body}
+                  heading={personal.heading}
+                  photos={personal.photos}
+                />
+              </Reveal>
+            ) : null}
           </div>
         </div>
-        {personal ? (
-          <section className="mt-12">
-            <h2 className="profile-section-title">
-              {personal.heading ?? "Beyond engineering"}
-            </h2>
-            {personal.body ? (
-              <p className="muted-copy mt-3 whitespace-pre-line leading-8">
-                {personal.body}
-              </p>
-            ) : null}
-            {personal.photos.length > 0 ? (
-              <div className="personal-gallery mt-6">
-                {personal.photos.map((photo) => (
-                  <MediaImage
-                    className="media-frame"
-                    key={photo.id}
-                    media={photo}
-                    sizes="(min-width: 768px) 320px, 50vw"
-                  />
-                ))}
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-        <div className="action-row mt-10">
-          <Link className="action-link action-primary" href="/projects">
-            View projects
-          </Link>
-          <Link className="action-link action-secondary" href="/contact">
-            Contact
-          </Link>
-        {personal ? (
-          <Reveal as="section" id="outside">
-            <OutsideWork
-              body={personal.body}
-              heading={personal.heading}
-              photos={personal.photos}
-            />
-          </Reveal>
-        ) : null}
         <div className="content-panel mt-10">
           <SocialLinks links={settings.socialLinks} />
         </div>

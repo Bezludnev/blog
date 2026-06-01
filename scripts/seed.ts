@@ -84,7 +84,7 @@ async function upsertBySlug(
     console.log(`  skip ${collection}/${slug} (exists)`);
     return String(existing.docs[0].id);
   }
-  const created = await payload.create({ collection, data });
+  const created = await payload.create({ collection, data, draft: false } as never);
   console.log(`  created ${collection}/${slug}`);
   return String(created.id);
 }
