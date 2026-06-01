@@ -3,15 +3,22 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
+  getBioLong,
+  getCurrentFocus,
   getFocusAreas,
   getHighlights,
+  getHowIWork,
+  getLookingFor,
+  getNotForMe,
   getPersonal,
+  getPortrait,
   getProfileSections,
   getSiteBio,
   getSiteHeadline,
   getSiteNavigation,
   getSiteName,
   getSiteSeoDefaults,
+  getStrengths,
 } from "./site-settings.ts";
 
 describe("site settings fallbacks", () => {
@@ -58,14 +65,13 @@ describe("site settings fallbacks", () => {
 
   it("falls back to the current static navigation when empty", () => {
     assert.deepEqual(getSiteNavigation({ navigation: [] }), [
-      { label: "Start here", newTab: false, url: "/start-here" },
-      { label: "Writing", newTab: false, url: "/blog" },
-      { label: "Projects", newTab: false, url: "/projects" },
-      { label: "Notes", newTab: false, url: "/notes" },
       { label: "About", newTab: false, url: "/about" },
+      { label: "Projects", newTab: false, url: "/projects" },
+      { label: "Feed", newTab: false, url: "/feed" },
+      { label: "Blog", newTab: false, url: "/blog" },
+      { label: "Contact", newTab: false, url: "/contact" },
     ]);
   });
-
   it("does not render public links to the admin route", () => {
     const homeSource = readFileSync(
       new URL("../app/(site)/page.tsx", import.meta.url),
@@ -168,6 +174,7 @@ describe("site settings fallbacks", () => {
         createdAt: "2026-05-31T00:00:00.000Z",
         id: "media-1",
         updatedAt: "2026-05-31T00:00:00.000Z",
+        url: "/desk.jpg",
       };
 
       assert.deepEqual(
@@ -186,24 +193,100 @@ describe("site settings fallbacks", () => {
       );
     });
 
-    it("returns null when heading and body are empty", () => {
-      assert.equal(
+    it("can return a photo-only personal layer", () => {
+      const photo = {
+        alt: "Desk",
+        createdAt: "2026-05-31T00:00:00.000Z",
+        id: "media-1",
+        updatedAt: "2026-05-31T00:00:00.000Z",
+        url: "/desk.jpg",
+      };
+
+      assert.deepEqual(
         getPersonal({
           personal: {
             body: " ",
             heading: "",
-            photos: [
-              {
-                alt: "Desk",
-                createdAt: "2026-05-31T00:00:00.000Z",
-                id: "media-1",
-                updatedAt: "2026-05-31T00:00:00.000Z",
-              },
-            ],
+            photos: [photo],
           },
         }),
-        null,
+        { body: null, heading: null, photos: [photo] },
       );
     });
+  });
+});
+
+describe("about dossier helpers", () => {
+  it("getCurrentFocus returns trimmed value or null", () => {
+    assert.equal(
+      getCurrentFocus({ currentFocus: "  Building X  " } as never),
+      "Building X",
+    );
+    assert.equal(getCurrentFocus({ currentFocus: "   " } as never), null);
+    assert.equal(getCurrentFocus({} as never), null);
+  });
+
+  it("getBioLong returns trimmed value or null", () => {
+    assert.equal(getBioLong({ bioLong: "  long bio  " } as never), "long bio");
+    assert.equal(getBioLong({ bioLong: " " } as never), null);
+    assert.equal(getBioLong({} as never), null);
+  });
+
+  it("getLookingFor returns trimmed value or null", () => {
+    assert.equal(
+      getLookingFor({ lookingFor: "  remote roles  " } as never),
+      "remote roles",
+    );
+    assert.equal(getLookingFor({ lookingFor: "" } as never), null);
+    assert.equal(getLookingFor({} as never), null);
+  });
+
+  it("getHowIWork keeps valid points and normalizes competency", () => {
+    assert.deepEqual(
+      getHowIWork({
+        howIWork: [
+          { point: "  systems thinking ", competency: " critical thinking " },
+          { point: "   ", competency: "x" },
+          { point: "writes & explains", competency: "  " },
+        ],
+      } as never),
+      [
+        { competency: "critical thinking", point: "systems thinking" },
+        { competency: null, point: "writes & explains" },
+      ],
+    );
+    assert.deepEqual(getHowIWork({} as never), []);
+  });
+
+  it("getStrengths / getNotForMe drop empties and trim", () => {
+    assert.deepEqual(
+      getStrengths({ strengths: [{ text: " a " }, { text: " " }] } as never),
+      ["a"],
+    );
+    assert.deepEqual(getNotForMe({} as never), []);
+  });
+
+  it("getPortrait returns the media value when it has a url, else null", () => {
+    const media = { id: "1", url: "/x.jpg" };
+    assert.equal(getPortrait({ portrait: media } as never), media);
+    assert.equal(getPortrait({ portrait: "1" } as never), null);
+    assert.equal(getPortrait({} as never), null);
+  });
+
+  it("getPersonal returns normalized heading/body/photos or null", () => {
+    const photo = { id: "9", url: "/cat.jpg" };
+    assert.deepEqual(
+      getPersonal({
+        personal: { body: " cats ", heading: " Outside work ", photos: [photo] },
+      } as never),
+      { body: "cats", heading: "Outside work", photos: [photo] },
+    );
+    assert.equal(getPersonal({} as never), null);
+    assert.equal(
+      getPersonal({
+        personal: { body: " ", heading: " ", photos: [] },
+      } as never),
+      null,
+    );
   });
 });

@@ -43,8 +43,24 @@ if [ "$dry_run" = true ]; then
 fi
 
 if ! command -v mongodump >/dev/null 2>&1; then
-  echo "mongodump is required." >&2
-  exit 1
+  if ! command -v docker >/dev/null 2>&1; then
+    echo "mongodump or docker compose is required." >&2
+    exit 1
+  fi
+
+  case "$DATABASE_URI" in
+    mongodb://127.0.0.1:27017/*)
+      container_uri="mongodb://mongo:27017/${DATABASE_URI#mongodb://127.0.0.1:27017/}"
+      mkdir -p "$output_dir"
+      docker compose run --rm -T --user "$(id -u):$(id -g)" -v "$(pwd)/$output_dir:/backup" mongo \
+        mongodump --uri "$container_uri" --out /backup
+      exit 0
+      ;;
+    *)
+      echo "mongodump is required for non-local MongoDB exports." >&2
+      exit 1
+      ;;
+  esac
 fi
 
 mkdir -p "$output_dir"

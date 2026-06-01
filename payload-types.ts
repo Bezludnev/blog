@@ -730,6 +730,29 @@ export interface SiteSetting {
     body?: string | null;
     photos?: (string | Media)[] | null;
   };
+  portrait?: (string | null) | Media;
+  bioLong?: string | null;
+  currentFocus?: string | null;
+  howIWork?:
+    | {
+        point: string;
+        competency?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  strengths?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  notForMe?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  lookingFor?: string | null;
   seoDefaults?: {
     title?: string | null;
     description?: string | null;
@@ -824,6 +847,29 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         body?: T;
         photos?: T;
       };
+  portrait?: T;
+  bioLong?: T;
+  currentFocus?: T;
+  howIWork?:
+    | T
+    | {
+        point?: T;
+        competency?: T;
+        id?: T;
+      };
+  strengths?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  notForMe?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  lookingFor?: T;
   seoDefaults?:
     | T
     | {

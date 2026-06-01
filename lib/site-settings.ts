@@ -1,15 +1,17 @@
 import type { Media, SiteSetting } from "../payload-types";
 
+import { getMediaUrl } from "./media.ts";
+
 const fallbackSiteName = "Personal Engineering Blog";
 const fallbackHeadline = "Personal engineering blog";
 const fallbackBio =
   "Personal engineering notes on software delivery, systems, and product engineering.";
 const fallbackNavigation: SiteNavigationItem[] = [
-  { label: "Start here", newTab: false, url: "/start-here" },
-  { label: "Writing", newTab: false, url: "/blog" },
-  { label: "Projects", newTab: false, url: "/projects" },
-  { label: "Notes", newTab: false, url: "/notes" },
   { label: "About", newTab: false, url: "/about" },
+  { label: "Projects", newTab: false, url: "/projects" },
+  { label: "Feed", newTab: false, url: "/feed" },
+  { label: "Blog", newTab: false, url: "/blog" },
+  { label: "Contact", newTab: false, url: "/contact" },
 ];
 
 type OpenGraphImage = Media | string;
@@ -54,8 +56,8 @@ export type Highlight = {
 };
 
 export type Personal = {
-  body?: string;
-  heading?: string;
+  body: null | string;
+  heading: null | string;
   photos: Media[];
 };
 
@@ -97,10 +99,6 @@ function valueOrFallback(value: null | string | undefined, fallback: string) {
 
 function isAdminNavigationUrl(url: string) {
   return url === "/admin" || url.startsWith("/admin/");
-}
-
-function isPopulatedMedia(value: Media | null | string): value is Media {
-  return typeof value === "object" && value !== null;
 }
 
 export async function getSiteSettings() {
@@ -168,9 +166,10 @@ export function getSiteSeoDefaults(
 }
 
 export function getFocusAreas(settings: SiteSettingsFallbackInput): string[] {
-  return (settings.focusAreas || [])
-    .map((item) => item.label?.trim())
-    .filter((label): label is string => Boolean(label));
+  return (settings.focusAreas ?? []).flatMap((item) => {
+    const label = cleanString(item?.label);
+    return label ? [label] : [];
+  });
 }
 
 export function getHighlights(
@@ -218,17 +217,78 @@ export function getProfileSections(
     .filter((section): section is ProfileSection => section !== null);
 }
 
-export function getPersonal(settings: SiteSettingsFallbackInput): Personal | null {
-  const heading = settings.personal?.heading?.trim() || undefined;
-  const body = settings.personal?.body?.trim() || undefined;
+function cleanString(value: unknown): null | string {
+  if (typeof value !== "string") {
+    return null;
+  }
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
 
-  if (!heading && !body) {
+export function getCurrentFocus(settings: SiteSetting): null | string {
+  return cleanString(settings.currentFocus);
+}
+
+export function getBioLong(settings: SiteSetting): null | string {
+  return cleanString(settings.bioLong);
+}
+
+export function getLookingFor(settings: SiteSetting): null | string {
+  return cleanString(settings.lookingFor);
+}
+
+export type HowIWorkItem = { competency: null | string; point: string };
+
+export function getHowIWork(settings: SiteSetting): HowIWorkItem[] {
+  return (settings.howIWork ?? []).flatMap((item) => {
+    const point = cleanString(item?.point);
+    if (!point) {
+      return [];
+    }
+    return [{ competency: cleanString(item?.competency), point }];
+  });
+}
+
+function textList(
+  rows: { text?: null | string }[] | null | undefined,
+): string[] {
+  return (rows ?? []).flatMap((row) => {
+    const text = cleanString(row?.text);
+    return text ? [text] : [];
+  });
+}
+
+export function getStrengths(settings: SiteSetting): string[] {
+  return textList(settings.strengths);
+}
+
+export function getNotForMe(settings: SiteSetting): string[] {
+  return textList(settings.notForMe);
+}
+
+export function getPortrait(settings: SiteSetting): Media | null {
+  return getMediaUrl(settings.portrait) ? (settings.portrait as Media) : null;
+}
+
+export function getPersonal(settings: SiteSettingsFallbackInput): Personal | null {
+  const personal = settings.personal;
+  if (!personal) {
+    return null;
+  }
+
+  const heading = cleanString(personal.heading);
+  const body = cleanString(personal.body);
+  const photos = (personal.photos ?? []).filter((photo): photo is Media =>
+    Boolean(getMediaUrl(photo)),
+  );
+
+  if (!heading && !body && photos.length === 0) {
     return null;
   }
 
   return {
     body,
     heading,
-    photos: (settings.personal?.photos || []).filter(isPopulatedMedia),
+    photos,
   };
 }

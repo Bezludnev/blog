@@ -144,6 +144,60 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: "portrait",
+      type: "upload",
+      relationTo: "media",
+    },
+    {
+      name: "bioLong",
+      type: "textarea",
+    },
+    {
+      name: "currentFocus",
+      type: "text",
+    },
+    {
+      name: "howIWork",
+      type: "array",
+      fields: [
+        {
+          name: "point",
+          type: "text",
+          required: true,
+        },
+        {
+          name: "competency",
+          type: "text",
+        },
+      ],
+    },
+    {
+      name: "strengths",
+      type: "array",
+      fields: [
+        {
+          name: "text",
+          type: "text",
+          required: true,
+        },
+      ],
+    },
+    {
+      name: "notForMe",
+      type: "array",
+      fields: [
+        {
+          name: "text",
+          type: "text",
+          required: true,
+        },
+      ],
+    },
+    {
+      name: "lookingFor",
+      type: "textarea",
+    },
+    {
       name: "seoDefaults",
       type: "group",
       fields: [
