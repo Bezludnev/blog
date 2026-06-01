@@ -52,6 +52,17 @@ describe("site theme bootstrap layout", () => {
   });
 });
 
+describe("payload admin hydration", () => {
+  it("suppresses root html hydration warnings for browser-mutated attributes", () => {
+    const configSource = readFileSync(
+      new URL("../payload.config.ts", import.meta.url),
+      "utf8",
+    );
+
+    assert.match(configSource, /suppressHydrationWarning:\s*true/);
+  });
+});
+
 describe("theme toggle hydration", () => {
   it("uses the same initial theme state on the server and client", () => {
     const toggleSource = readFileSync(

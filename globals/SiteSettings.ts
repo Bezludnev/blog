@@ -149,6 +149,33 @@ export const SiteSettings: GlobalConfig = {
       relationTo: "media",
     },
     {
+      name: "bannerImage",
+      type: "upload",
+      relationTo: "media",
+      admin: {
+        description:
+          "Full-bleed banner background on /about. Optional — falls back to an accent gradient.",
+      },
+    },
+    {
+      name: "bannerEyebrow",
+      type: "text",
+      admin: {
+        description: "Small label above the banner heading. Default: 'Get to know'.",
+      },
+    },
+    {
+      name: "bannerHeading",
+      type: "text",
+      admin: { description: "Banner headline. Default: 'Meet {name}'." },
+    },
+    {
+      name: "storyImage",
+      type: "upload",
+      relationTo: "media",
+      admin: { description: "Photo shown in the 'My story' split. Optional." },
+    },
+    {
       name: "bioLong",
       type: "textarea",
     },
