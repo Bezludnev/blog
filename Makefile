@@ -1,6 +1,8 @@
 .PHONY: help env install dev start build lint test-e2e generate generate-importmap generate-types verify payload backup-mongo mongo-up mongo-down mongo-logs compose-up compose-down compose-logs
 
 ARGS ?=
+DATABASE_URI ?= mongodb://127.0.0.1:27017/blog
+BACKUP_DIR ?= backups
 
 help: ## Show available commands.
 	@awk 'BEGIN {FS = ":.*## "; printf "Available commands:\n"} /^[a-zA-Z0-9_-]+:.*## / {printf "  %-20s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -39,8 +41,8 @@ verify: generate lint build ## Run the standard local verification sequence.
 payload: ## Run a Payload CLI command, for example: make payload ARGS="generate:types".
 	pnpm payload $(ARGS)
 
-backup-mongo: ## Export MongoDB with mongodump. Set DATABASE_URI and optional BACKUP_DIR.
-	scripts/backup-mongo.sh
+backup-mongo: ## Export MongoDB with mongodump to BACKUP_DIR.
+	DATABASE_URI="$(DATABASE_URI)" BACKUP_DIR="$(BACKUP_DIR)" scripts/backup-mongo.sh
 
 mongo-up: ## Start only the local MongoDB container.
 	docker compose up -d mongo

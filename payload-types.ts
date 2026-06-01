@@ -701,6 +701,40 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  portrait?: (string | null) | Media;
+  bioLong?: string | null;
+  currentFocus?: string | null;
+  howIWork?:
+    | {
+        point: string;
+        competency?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  strengths?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  notForMe?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  lookingFor?: string | null;
+  focusAreas?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  personal?: {
+    heading?: string | null;
+    body?: string | null;
+    photos?: (string | Media)[] | null;
+  };
   seoDefaults?: {
     title?: string | null;
     description?: string | null;
@@ -741,6 +775,42 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         title?: T;
         body?: T;
         id?: T;
+      };
+  portrait?: T;
+  bioLong?: T;
+  currentFocus?: T;
+  howIWork?:
+    | T
+    | {
+        point?: T;
+        competency?: T;
+        id?: T;
+      };
+  strengths?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  notForMe?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  lookingFor?: T;
+  focusAreas?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  personal?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        photos?: T;
       };
   seoDefaults?:
     | T

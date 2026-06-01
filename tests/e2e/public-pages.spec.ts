@@ -94,7 +94,10 @@ test("public CMS pages render and navigate from the shared header", async ({
   await navigation.getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole("heading", { name: "About" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Read the blog" })).toBeVisible();
+  await expect(page.locator(".about-grid")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "View projects" }),
+  ).toBeVisible();
 
   await navigation.getByRole("link", { name: "Contact", exact: true }).click();
   await expect(page).toHaveURL(/\/contact$/);

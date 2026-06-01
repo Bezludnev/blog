@@ -86,6 +86,91 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: "portrait",
+      type: "upload",
+      relationTo: "media",
+    },
+    {
+      name: "bioLong",
+      type: "textarea",
+    },
+    {
+      name: "currentFocus",
+      type: "text",
+    },
+    {
+      name: "howIWork",
+      type: "array",
+      fields: [
+        {
+          name: "point",
+          type: "text",
+          required: true,
+        },
+        {
+          name: "competency",
+          type: "text",
+        },
+      ],
+    },
+    {
+      name: "strengths",
+      type: "array",
+      fields: [
+        {
+          name: "text",
+          type: "text",
+          required: true,
+        },
+      ],
+    },
+    {
+      name: "notForMe",
+      type: "array",
+      fields: [
+        {
+          name: "text",
+          type: "text",
+          required: true,
+        },
+      ],
+    },
+    {
+      name: "lookingFor",
+      type: "textarea",
+    },
+    {
+      name: "focusAreas",
+      type: "array",
+      fields: [
+        {
+          name: "label",
+          type: "text",
+          required: true,
+        },
+      ],
+    },
+    {
+      name: "personal",
+      type: "group",
+      fields: [
+        {
+          name: "heading",
+          type: "text",
+        },
+        {
+          name: "body",
+          type: "textarea",
+        },
+        {
+          name: "photos",
+          type: "upload",
+          relationTo: "media",
+          hasMany: true,
+        },
+      ],
+    },
+    {
       name: "seoDefaults",
       type: "group",
       fields: [

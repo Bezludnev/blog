@@ -1,5 +1,7 @@
 import type { Media, SiteSetting } from "../payload-types";
 
+import { getMediaUrl } from "./media.ts";
+
 const fallbackSiteName = "Personal Engineering Blog";
 const fallbackHeadline = "Personal engineering blog";
 const fallbackBio =
@@ -147,4 +149,86 @@ export function getProfileSections(
       return { body, title };
     })
     .filter((section): section is ProfileSection => section !== null);
+}
+
+function cleanString(value: unknown): null | string {
+  if (typeof value !== "string") {
+    return null;
+  }
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+export function getCurrentFocus(settings: SiteSetting): null | string {
+  return cleanString(settings.currentFocus);
+}
+
+export function getBioLong(settings: SiteSetting): null | string {
+  return cleanString(settings.bioLong);
+}
+
+export function getLookingFor(settings: SiteSetting): null | string {
+  return cleanString(settings.lookingFor);
+}
+
+export type HowIWorkItem = { competency: null | string; point: string };
+
+export function getHowIWork(settings: SiteSetting): HowIWorkItem[] {
+  return (settings.howIWork ?? []).flatMap((item) => {
+    const point = cleanString(item?.point);
+    if (!point) {
+      return [];
+    }
+    return [{ competency: cleanString(item?.competency), point }];
+  });
+}
+
+function textList(
+  rows: { text?: null | string }[] | null | undefined,
+): string[] {
+  return (rows ?? []).flatMap((row) => {
+    const text = cleanString(row?.text);
+    return text ? [text] : [];
+  });
+}
+
+export function getStrengths(settings: SiteSetting): string[] {
+  return textList(settings.strengths);
+}
+
+export function getNotForMe(settings: SiteSetting): string[] {
+  return textList(settings.notForMe);
+}
+
+export function getPortrait(settings: SiteSetting): Media | null {
+  return getMediaUrl(settings.portrait) ? (settings.portrait as Media) : null;
+}
+
+export function getFocusAreas(settings: SiteSetting): string[] {
+  return (settings.focusAreas ?? []).flatMap((row) => {
+    const label = cleanString(row?.label);
+    return label ? [label] : [];
+  });
+}
+
+export type PersonalLayer = {
+  body: null | string;
+  heading: null | string;
+  photos: Media[];
+};
+
+export function getPersonal(settings: SiteSetting): null | PersonalLayer {
+  const personal = settings.personal;
+  if (!personal) {
+    return null;
+  }
+  const heading = cleanString(personal.heading);
+  const body = cleanString(personal.body);
+  const photos = (personal.photos ?? []).filter((p): p is Media =>
+    Boolean(getMediaUrl(p)),
+  );
+  if (!heading && !body && photos.length === 0) {
+    return null;
+  }
+  return { body, heading, photos };
 }
