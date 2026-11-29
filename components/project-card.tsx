@@ -1,7 +1,8 @@
 import Link from "next/link";
 
+import { getMediaUrl } from "@/lib/media";
+
 import { MediaImage } from "./media-image";
-import { ProjectLinks } from "./project-links";
 import type { Project } from "../payload-types";
 
 function getStack(project: Project) {
@@ -12,33 +13,54 @@ function getStack(project: Project) {
 
 export function ProjectCard({ project }: { project: Project }) {
   const stack = getStack(project);
+  const href = `/projects/${project.slug}`;
 
   return (
-    <article className="card-item">
-      <MediaImage
-        className="media-frame mb-5"
-        media={project.coverImage}
-        sizes="(min-width: 768px) 720px, 100vw"
-      />
-      <h2 className="card-title">
-        <Link className="title-link" href={`/projects/${project.slug}`}>
-          {project.title}
-        </Link>
-      </h2>
-      <p className="muted-copy mt-3 max-w-2xl">{project.summary}</p>
-      {stack.length > 0 ? (
-        <div className="tag-row mt-4">
-          {stack.map((item) => (
-            <span
-              className="tag-pill"
-              key={item}
-            >
-              {item}
+    <article className="project-card">
+      <div className="project-card-visual">
+        <div className="project-card-panel">
+          {getMediaUrl(project.coverImage) ? (
+            <MediaImage
+              className="absolute inset-0"
+              media={project.coverImage}
+              sizes="(min-width: 1024px) 480px, 100vw"
+            />
+          ) : (
+            <span aria-hidden="true" className="project-card-monogram">
+              {project.title.charAt(0)}
             </span>
-          ))}
+          )}
         </div>
-      ) : null}
-      <ProjectLinks demoUrl={project.demoUrl} repositoryUrl={project.repositoryUrl} />
+        {stack.length > 0 ? (
+          <span className="project-card-stack">{stack.join(" · ")}</span>
+        ) : null}
+      </div>
+      <div className="project-card-body">
+        <div>
+          <h3 className="project-card-title">{project.title}</h3>
+          <p className="project-card-summary">{project.summary}</p>
+        </div>
+        <Link
+          aria-label={`View project ${project.title}`}
+          className="project-card-link"
+          href={href}
+        >
+          View project
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+            width="16"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </Link>
+      </div>
     </article>
   );
 }

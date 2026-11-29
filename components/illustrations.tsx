@@ -1,0 +1,122 @@
+import type { ReactNode } from "react";
+
+const BG = "fill-[var(--site-background)]";
+const SURFACE = "fill-[var(--surface)]";
+const SOFT = "fill-[var(--accent-soft)]";
+const FAINT = "stroke-[var(--site-faint)]";
+
+function Float({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+  return (
+    <g className="float" style={{ animationDelay: `${delay}s` }}>
+      {children}
+    </g>
+  );
+}
+
+// One isometric slab; dy shifts it down the stack.
+function Slab({ children, dy, top }: { children?: ReactNode; dy: number; top: string }) {
+  return (
+    <>
+      <polygon className={top} points={`340,${220 + dy} 480,${290 + dy} 340,${360 + dy} 200,${290 + dy}`} />
+      <polygon className={SURFACE} points={`200,${290 + dy} 340,${360 + dy} 340,${400 + dy} 200,${330 + dy}`} />
+      <polygon className={SOFT} points={`340,${360 + dy} 480,${290 + dy} 480,${330 + dy} 340,${400 + dy}`} />
+      {children}
+    </>
+  );
+}
+
+export function LayersIllustration() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="block h-auto w-full stroke-[var(--site-foreground)]"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 680 680"
+    >
+      <ellipse className={SURFACE} cx="340" cy="600" rx="170" ry="26" stroke="none" />
+      <Float delay={-3}>
+        <Slab dy={140} top={BG}>
+          <path className={FAINT} d="M250 430h40M300 455h50" strokeWidth="6" />
+        </Slab>
+      </Float>
+      <Float delay={-1.5}>
+        <Slab dy={70} top={BG}>
+          <circle cx="300" cy="360" r="10" />
+          <circle cx="380" cy="360" r="10" />
+          <path d="M310 360h60" />
+        </Slab>
+      </Float>
+      <Float>
+        <Slab dy={0} top="fill-[var(--bubble)]">
+          <path className="stroke-[var(--bubble-foreground)]" d="M290 290l50 25 50-25" strokeWidth="3" />
+        </Slab>
+      </Float>
+      <Float delay={-2}>
+        <circle className={BG} cx="140" cy="150" r="40" />
+        <path d="M128 136l-14 14 14 14M152 136l14 14-14 14" strokeWidth="3" />
+      </Float>
+      <Float delay={-4}>
+        <rect className={BG} height="86" rx="18" width="140" x="490" y="100" />
+        <path d="M508 148h26l12-26 16 46 12-22h38" strokeWidth="3" />
+      </Float>
+      <Float delay={-1}>
+        <circle className="fill-[var(--site-foreground)]" cx="590" cy="440" r="32" stroke="none" />
+        <path className="stroke-[var(--site-background)]" d="M576 440l10 10 18-20" strokeWidth="3" />
+      </Float>
+      <Float delay={-5}>
+        <circle cx="110" cy="470" r="28" strokeDasharray="6 8" />
+        <circle className="fill-[var(--site-foreground)]" cx="110" cy="470" r="8" stroke="none" />
+      </Float>
+      <path className={FAINT} d="M250 80v24M238 92h24M620 300v20M610 310h20M70 310v20M60 320h20" />
+      <g className="fill-[var(--site-faint)]" stroke="none">
+        <circle cx="470" cy="610" r="5" />
+        <circle cx="560" cy="230" r="5" />
+        <circle cx="200" cy="230" r="5" />
+      </g>
+    </svg>
+  );
+}
+
+export function PapersIllustration() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="block h-auto w-full stroke-[var(--site-foreground)]"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 560 520"
+    >
+      <ellipse className={SURFACE} cx="280" cy="470" rx="170" ry="24" stroke="none" />
+      <Float delay={-2}>
+        <rect className={SURFACE} height="300" rx="16" transform="rotate(-12 270 260)" width="240" x="150" y="110" />
+      </Float>
+      <Float delay={-4}>
+        <rect className={SOFT} height="300" rx="16" transform="rotate(-3 280 260)" width="240" x="160" y="110" />
+      </Float>
+      <Float>
+        <g transform="rotate(8 290 260)">
+          <rect className={BG} height="300" rx="16" width="240" x="170" y="110" />
+          <path d="M200 160h120" strokeWidth="8" />
+          <path className={FAINT} d="M200 200h180M200 225h150M200 250h170" strokeWidth="4" />
+          <rect className="fill-[var(--bubble)]" height="76" rx="10" stroke="none" width="180" x="200" y="280" />
+          <path className="stroke-[var(--bubble-foreground)]" d="M216 304h60M216 330h110" strokeWidth="4" />
+        </g>
+      </Float>
+      <Float delay={-1}>
+        <circle className={BG} cx="440" cy="340" r="48" strokeWidth="3" />
+        <path d="M474 374l40 40" strokeWidth="10" />
+        <path className={FAINT} d="M418 330a24 24 0 0 1 22-14" strokeWidth="3" />
+      </Float>
+      <path className={FAINT} d="M90 140v22M79 151h22M490 120v20M480 130h20" />
+      <g className="fill-[var(--site-faint)]" stroke="none">
+        <circle cx="110" cy="380" r="5" />
+        <circle cx="500" cy="220" r="5" />
+      </g>
+    </svg>
+  );
+}

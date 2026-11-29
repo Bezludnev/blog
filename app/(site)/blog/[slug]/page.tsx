@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ArrowLink } from "@/components/arrow-link";
 import { CommentsSection } from "@/components/comments-section";
-import { MediaImage } from "@/components/media-image";
+import { CopyUrlButton } from "@/components/copy-url-button";
+import { getPostMeta, PostCard } from "@/components/post-card";
+import { PostCover } from "@/components/post-cover";
 import { PostViewTracker } from "@/components/post-view-tracker";
 import { RichText } from "@/components/rich-text";
 import { SiteHeader } from "@/components/site-header";
 import { getMediaUrl } from "@/lib/media";
-import { getPostTypeLabel } from "@/lib/post-type";
-import { getPublishedPostBySlug } from "@/lib/posts";
+import { getPublishedPostBySlug, getRecentPostsForCards } from "@/lib/posts";
 import { canonicalUrl } from "@/lib/seo";
 import type { Post, Tag } from "@/payload-types";
 
@@ -19,22 +21,6 @@ type Args = {
 };
 
 export const revalidate = 3600;
-
-function formatDate(value?: null | string) {
-  if (!value) return "Unpublished";
-
-  return new Intl.DateTimeFormat("en", {
-    dateStyle: "long",
-  }).format(new Date(value));
-}
-
-function formatReadingTime(value?: null | number) {
-  if (!value || !Number.isFinite(value) || value < 1) {
-    return null;
-  }
-
-  return `${Math.ceil(value)} min read`;
-}
 
 function getTags(post: Post) {
   return (post.tags || []).filter((tag): tag is Tag => {
@@ -65,11 +51,14 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Args) {
   const { slug } = await params;
-  const post = await getPublishedPostBySlug(slug);
+  const [post, recentPosts] = await Promise.all([
+    getPublishedPostBySlug(slug),
+    getRecentPostsForCards(3),
+  ]);
   const tags = getTags(post);
-  const date = formatDate(post.publishedAt);
-  const readingTime = formatReadingTime(post.readingTime);
-  const typeLabel = getPostTypeLabel(post.type);
+  const morePosts = recentPosts
+    .filter((item) => item.slug !== post.slug)
+    .slice(0, 2);
 
   return (
     <div className="site-page">
@@ -78,73 +67,61 @@ export default async function BlogPostPage({ params }: Args) {
       <main className="site-main-detail" data-page>
         <article className="blog-detail-shell">
           <header className="blog-detail-hero">
-            <p className="meta-copy">
-              {typeLabel} - {readingTime ? `${date} / ${readingTime}` : date}
-            </p>
-            <h1 className="page-title mt-3">
+            <ArrowLink className="text-lg" direction="left" href="/blog">
+              Back to blog
+            </ArrowLink>
+            <h1 className="page-title mt-14 lg:text-5xl lg:leading-[1.2]">
               {post.title}
             </h1>
-            <p className="page-lede-lg">
-              {post.excerpt}
-            </p>
+            <p className="page-lede-lg mt-6">{getPostMeta(post)}</p>
           </header>
-          {tags.length > 0 ? (
-            <div className="tag-row mt-5">
-              {tags.map((tag) => (
-                <Link
-                  className="tag-pill"
-                  href={`/tags/${tag.slug}`}
-                  key={tag.id}
-                >
-                  {tag.name}
-                </Link>
-              ))}
-            </div>
-          ) : null}
-          <MediaImage
-            className="blog-detail-cover media-frame"
-            media={post.coverImage}
+          <PostCover
+            className="blog-detail-cover"
+            post={post}
             priority
-            sizes="(min-width: 1024px) 1024px, 100vw"
+            sizes="(min-width: 1440px) 1152px, 100vw"
           />
-          <div className="blog-detail-grid">
-            <div className="blog-detail-content">
-              <RichText content={post.content} />
-              <CommentsSection postId={post.id} postSlug={post.slug} />
+          <div className="blog-detail-content">
+            <RichText content={post.content} />
+            <div className="blog-detail-footer">
+              <div className="tag-row gap-3">
+                {tags.map((tag) => (
+                  <Link
+                    className="tag-pill"
+                    href={`/tags/${tag.slug}`}
+                    key={tag.id}
+                  >
+                    {tag.name.toLowerCase()}
+                  </Link>
+                ))}
+              </div>
+              <CopyUrlButton
+                className="action-link-compact action-secondary cursor-pointer"
+                label="Copy link"
+                path={`/blog/${post.slug}`}
+              />
             </div>
-            <aside
-              aria-label="Article details"
-              className="blog-detail-sidebar"
-            >
-              <h2 className="blog-detail-sidebar-title">Article details</h2>
-              <dl className="blog-detail-facts">
-                <div>
-                  <dt>Type</dt>
-                  <dd>{typeLabel}</dd>
-                </div>
-                <div>
-                  <dt>Published</dt>
-                  <dd>{date}</dd>
-                </div>
-                <div>
-                  <dt>Reading time</dt>
-                  <dd>{readingTime || "Not estimated"}</dd>
-                </div>
-                <div>
-                  <dt>Topics</dt>
-                  <dd>
-                    {tags.length > 0
-                      ? tags.map((tag) => tag.name).join(", ")
-                      : "No topics"}
-                  </dd>
-                </div>
-              </dl>
-              <Link className="action-link action-secondary mt-6" href="/blog">
-                Back to blog
-              </Link>
-            </aside>
+            <CommentsSection postId={post.id} postSlug={post.slug} />
           </div>
         </article>
+        {morePosts.length > 0 ? (
+          <section className="pt-[clamp(6rem,12vw,12.5rem)]">
+            <div className="section-header">
+              <h2 className="page-title">
+                <span className="block">Done reading?</span>
+                <span className="muted-copy block">
+                  Here&apos;s what to read next.
+                </span>
+              </h2>
+              <ArrowLink href="/blog">See the full blog</ArrowLink>
+            </div>
+            <div className="post-grid">
+              {morePosts.map((item) => (
+                <PostCard key={item.id} post={item} />
+              ))}
+            </div>
+          </section>
+        ) : null}
       </main>
     </div>
   );

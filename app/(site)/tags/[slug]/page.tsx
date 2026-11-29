@@ -74,7 +74,7 @@ export default async function TagPage({ params, searchParams }: Args) {
           <p className="page-lede">{tag.description}</p>
         ) : null}
         {postsPage.docs.length > 0 ? (
-          <div className="list-panel mt-8">
+          <div className="post-grid mt-14">
             {postsPage.docs.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}

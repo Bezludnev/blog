@@ -32,7 +32,7 @@ export default async function ProjectsPage() {
           Selected work, experiments, and engineering case studies.
         </p>
         {projects.length > 0 ? (
-          <div className="list-panel mt-8">
+          <div className="project-grid mt-14">
             {projects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}

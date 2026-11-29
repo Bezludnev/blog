@@ -1,22 +1,27 @@
 services:
   payload:
-    image: node:24-alpine
+    image: node:24.22.3-alpine
     ports:
       - "3000:3000"
     volumes:
       - .:/home/node/app
       - node_modules:/home/node/app/node_modules
     working_dir: /home/node/app/
-    command: sh -c "corepack enable && corepack prepare pnpm@latest --activate && pnpm install --frozen-lockfile && pnpm dev"
+    command: sh -c "corepack enable && corepack prepare pnpm@11.2.2 --activate && pnpm install --frozen-lockfile && pnpm dev"
     depends_on:
       - mongo
     env_file:
       - .env
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   # Use mongodb://mongo:27017/blog when Next.js runs inside this compose service.
   # Use mongodb://127.0.0.1:27017/blog when Next.js runs on the host machine.
   mongo:
-    image: mongo:latest
+    image: mongo:8.2.9
     ports:
       - "27017:27017"
     command:
@@ -24,7 +29,10 @@ services:
     volumes:
       - data:/data/db
     logging:
-      driver: none
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 
 volumes:
