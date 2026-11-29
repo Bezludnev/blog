@@ -320,9 +320,6 @@ body {
     max-width: 90rem;
   }
 
-  .site-main-narrow {
-    @apply mx-auto max-w-3xl px-6 py-16;
-  }
 
   .site-main-detail {
     margin: 0 auto;
@@ -382,13 +379,6 @@ body {
     padding: 2.5rem 2rem;
   }
 
-  .article-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    box-shadow: var(--shadow);
-    padding: 2.5rem 1.5rem;
-  }
 
   .blog-detail-shell {
     display: grid;
@@ -1563,5 +1553,49 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ===== Projects ===== */
+.project-card--featured {
+  grid-column: 1 / -1;
+}
+@media (min-width: 960px) {
+  .project-card--featured {
+    flex-direction: row-reverse;
+  }
+  .project-card--featured .project-card-visual {
+    flex: 1.4 1 0;
+  }
+  .project-card--featured .project-card-body {
+    align-items: flex-start;
+    flex: 1 1 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+}
+
+.project-detail-visual {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.project-detail-visual .project-card-panel {
+  aspect-ratio: 21 / 9;
+  background-color: var(--surface);
+}
+.project-detail-visual .project-card-monogram {
+  font-size: clamp(6rem, 14vw, 12rem);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1.2s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
   }
 }

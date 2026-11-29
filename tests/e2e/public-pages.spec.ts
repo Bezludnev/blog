@@ -165,3 +165,17 @@ test("home tabs switch the highlighted section", async ({ page }) => {
     page.getByRole("tabpanel").getByRole("link", { name: "See the projects" }),
   ).toHaveAttribute("href", "/projects");
 });
+
+test("project detail page opens from the projects grid", async ({ page }) => {
+  await page.goto("/projects");
+
+  const firstProjectLink = page.locator(".project-card-link").first();
+  await expect(firstProjectLink).toBeVisible();
+
+  await firstProjectLink.click();
+  await expect(page).toHaveURL(/\/projects\/[^/?#]+$/);
+  await expect(page.locator(".project-detail-visual")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Back to projects" }),
+  ).toHaveAttribute("href", "/projects");
+});

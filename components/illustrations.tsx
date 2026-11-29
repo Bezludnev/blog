@@ -120,3 +120,50 @@ export function PapersIllustration() {
     </svg>
   );
 }
+
+export function WorkbenchIllustration() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="block h-auto w-full stroke-[var(--site-foreground)]"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 560 520"
+    >
+      <ellipse className={SURFACE} cx="280" cy="470" rx="170" ry="24" stroke="none" />
+      <Float>
+        <rect className={BG} height="210" rx="18" width="300" x="130" y="150" />
+        <path d="M130 190h300" />
+        <g className="fill-[var(--site-faint)]" stroke="none">
+          <circle cx="156" cy="170" r="5" />
+          <circle cx="176" cy="170" r="5" />
+          <circle cx="196" cy="170" r="5" />
+        </g>
+        <path d="M160 230l14 12-14 12" strokeWidth="3" />
+        <path d="M190 254h70" strokeWidth="4" />
+        <rect className="blink fill-[var(--bubble-foreground)]" height="20" stroke="none" width="14" x="270" y="244" />
+        <path className={FAINT} d="M160 290h200M160 315h150" strokeWidth="4" />
+      </Float>
+      <Float delay={-2}>
+        <circle className={BG} cx="440" cy="130" r="36" />
+        <path
+          d="M476 130h12M465.5 155.5l8.4 8.4M440 166v12M414.5 155.5l-8.4 8.4M404 130h-12M414.5 104.5l-8.4-8.4M440 94V82M465.5 104.5l8.4-8.4"
+          strokeWidth="8"
+        />
+        <circle cx="440" cy="130" r="12" />
+      </Float>
+      <Float delay={-4}>
+        <polygon className="fill-[var(--bubble)]" points="110,350 150,370 110,390 70,370" />
+        <polygon className={SURFACE} points="70,370 110,390 110,430 70,410" />
+        <polygon className={SOFT} points="110,390 150,370 150,410 110,430" />
+      </Float>
+      <path className={FAINT} d="M480 300v20M470 310h20M90 160v22M79 171h22" />
+      <g className="fill-[var(--site-faint)]" stroke="none">
+        <circle cx="470" cy="420" r="5" />
+        <circle cx="250" cy="100" r="5" />
+      </g>
+    </svg>
+  );
+}

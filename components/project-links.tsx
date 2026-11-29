@@ -9,10 +9,10 @@ export function ProjectLinks({ demoUrl, repositoryUrl }: Props) {
   }
 
   return (
-    <div className="action-row mt-5">
+    <div className="action-row mt-10">
       {demoUrl ? (
         <a
-          className="action-link-compact action-primary"
+          className="action-link action-primary"
           href={demoUrl}
           rel="noreferrer"
           target="_blank"
@@ -22,7 +22,7 @@ export function ProjectLinks({ demoUrl, repositoryUrl }: Props) {
       ) : null}
       {repositoryUrl ? (
         <a
-          className="action-link-compact action-secondary"
+          className="action-link action-secondary"
           href={repositoryUrl}
           rel="noreferrer"
           target="_blank"
