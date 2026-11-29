@@ -53,7 +53,6 @@ export async function SiteFooter() {
         <div>
           <Link className="footer-brand-mark" href="/">
             {siteName}
-            <span className="footer-brand-dot" />
           </Link>
           <p className="footer-tagline">{FOOTER_TAGLINE}</p>
           <div className="footer-socials">

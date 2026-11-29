@@ -30,58 +30,25 @@ test("public CMS pages render and navigate from the shared header", async ({
   page,
 }) => {
   await page.goto("/");
-  const navigation = page.getByRole("navigation");
-  const slideTabs = navigation.locator("[data-site-nav-tabs]");
-  const slideCursor = navigation.locator("[data-site-nav-cursor]");
+  const navigation = page.getByRole("navigation", { name: "Main" });
 
   await expect(navigation).toBeVisible();
-  await expect(slideTabs).toBeVisible();
-  await expect(slideTabs).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(slideTabs).toHaveCSS("display", "flex");
-  await expect(slideCursor).toHaveCSS("opacity", "0");
   await expect(
     page.getByRole("link", { name: "Read the writing" }),
   ).toBeVisible();
-  await expect
-    .poll(async () =>
-      navigation.evaluate((element) => {
-        const navigationBox = element.getBoundingClientRect();
-        const tabsBox = element
-          .querySelector("[data-site-nav-tabs]")
-          ?.getBoundingClientRect();
-
-        if (!tabsBox) {
-          return Number.POSITIVE_INFINITY;
-        }
-
-        return Math.abs(
-          tabsBox.left +
-            tabsBox.width / 2 -
-            (navigationBox.left + navigationBox.width / 2),
-        );
-      }),
-    )
-    .toBeLessThan(8);
 
   const blogLink = navigation.getByRole("link", { name: "Blog", exact: true });
-  await expect(blogLink).toHaveCSS("color", "rgb(0, 0, 0)");
-  await blogLink.hover();
-  await expect(slideCursor).toHaveCSS("opacity", "1");
-  await expect(blogLink).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect
-    .poll(async () =>
-      slideCursor.evaluate((element) =>
-        Math.round(element.getBoundingClientRect().width),
-      ),
-    )
-    .toBeGreaterThan(0);
-
-  await page.getByRole("link", { name: "Read the writing" }).hover();
-  await expect(slideCursor).toHaveCSS("opacity", "0");
+  await expect(blogLink).not.toHaveAttribute("aria-current", "page");
 
   await blogLink.click();
   await expect(page).toHaveURL(/\/blog$/);
-  await expect(page.getByRole("heading", { name: "Blog" })).toBeVisible();
+  await expect(blogLink).toHaveAttribute("aria-current", "page");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Writing about systems that stay understandable.",
+    }),
+  ).toBeVisible();
   await expect(page.getByPlaceholder("Search posts")).toBeVisible();
 
   await navigation
@@ -95,7 +62,9 @@ test("public CMS pages render and navigate from the shared header", async ({
 
   await navigation.getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
-  await expect(page.getByRole("heading", { name: "About" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /^Hi, I'm/ }),
+  ).toBeVisible();
   await expect(page.locator(".about-hero")).toBeVisible();
   await expect(
     page.getByRole("link", { name: "View projects" }),
@@ -115,7 +84,7 @@ test("public shell applies footer and page enter styles", async ({ page }) => {
   await page.goto("/");
 
   await page
-    .getByRole("navigation")
+    .getByRole("navigation", { name: "Main" })
     .getByRole("link", { name: "Blog", exact: true })
     .click();
   await page.waitForURL(/\/blog$/);
@@ -166,18 +135,47 @@ test("blog search shows an empty state for a unique query", async ({ page }) => 
 test("blog detail page uses a structured article layout", async ({ page }) => {
   await page.goto("/blog");
 
-  const firstPostLink = page.locator(".card-item .title-link").first();
+  const firstPostLink = page.locator(".post-card-link").first();
   await expect(firstPostLink).toBeVisible();
 
   await firstPostLink.click();
   await expect(page).toHaveURL(/\/blog\/[^/?#]+$/);
   await expect(page.locator(".blog-detail-shell")).toBeVisible();
-  await expect(
-    page.getByRole("complementary", { name: "Article details" }),
-  ).toBeVisible();
   await expect(page.locator(".blog-detail-content")).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to blog" })).toHaveAttribute(
     "href",
     "/blog",
   );
+});
+
+test("home tabs switch the highlighted section", async ({ page }) => {
+  await page.goto("/");
+
+  const tablist = page.getByRole("tablist", { name: "What you'll find here" });
+  const projectsTab = tablist.getByRole("tab", { name: "projects" });
+
+  await expect(tablist.getByRole("tab", { name: "writing" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await projectsTab.click();
+  await expect(projectsTab).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel")).toContainText("Things I've shipped");
+  await expect(
+    page.getByRole("tabpanel").getByRole("link", { name: "See the projects" }),
+  ).toHaveAttribute("href", "/projects");
+});
+
+test("project detail page opens from the projects grid", async ({ page }) => {
+  await page.goto("/projects");
+
+  const firstProjectLink = page.locator(".project-card-link").first();
+  await expect(firstProjectLink).toBeVisible();
+
+  await firstProjectLink.click();
+  await expect(page).toHaveURL(/\/projects\/[^/?#]+$/);
+  await expect(page.locator(".project-detail-visual")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Back to projects" }),
+  ).toHaveAttribute("href", "/projects");
 });

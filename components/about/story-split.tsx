@@ -2,8 +2,6 @@ import type { Media } from "@/payload-types";
 
 import { MediaImage } from "@/components/media-image";
 
-import { FloatCard } from "./float-card";
-
 type Props = {
   body: null | string;
   image: Media | null;
@@ -14,23 +12,33 @@ export function StorySplit({ body, image, label }: Props) {
   if (!body) {
     return null;
   }
+
+  // First paragraph is the large lead, the rest flows into two columns.
+  const [lead, ...rest] = body
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
   return (
-    <section className="about-story">
+    <div className="about-story">
       <p className="about-story-label">{label}</p>
-      <div className="about-story-main">
-        <FloatCard className="about-story-text">
-          <p className="about-section-body whitespace-pre-line">{body}</p>
-        </FloatCard>
+      <div>
+        <p className="about-story-lead">{lead}</p>
         {image ? (
-          <FloatCard className="about-story-photo">
-            <MediaImage
-              className="about-story-image"
-              media={image}
-              sizes="(min-width: 720px) 36rem, 100vw"
-            />
-          </FloatCard>
+          <MediaImage
+            className="about-story-image"
+            media={image}
+            sizes="(min-width: 960px) 46rem, 100vw"
+          />
+        ) : null}
+        {rest.length > 0 ? (
+          <div className="about-story-columns">
+            {rest.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         ) : null}
       </div>
-    </section>
+    </div>
   );
 }

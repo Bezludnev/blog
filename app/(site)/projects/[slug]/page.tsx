@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
-import { MediaImage } from "@/components/media-image";
+import { ArrowLink } from "@/components/arrow-link";
+import { getStack, ProjectCard, ProjectVisual } from "@/components/project-card";
 import { ProjectLinks } from "@/components/project-links";
 import { RichText } from "@/components/rich-text";
 import { SiteHeader } from "@/components/site-header";
 import { getMediaUrl } from "@/lib/media";
-import { getPublishedProjectBySlug } from "@/lib/projects";
+import { getPublishedProjectBySlug, getPublishedProjects } from "@/lib/projects";
 import { canonicalUrl } from "@/lib/seo";
 
 type Args = {
@@ -15,12 +16,6 @@ type Args = {
 };
 
 export const revalidate = 3600;
-
-function getStack(project: Awaited<ReturnType<typeof getPublishedProjectBySlug>>) {
-  return (project.stack || [])
-    .map((item) => item.name)
-    .filter((name): name is string => Boolean(name));
-}
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug } = await params;
@@ -45,45 +40,70 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Args) {
   const { slug } = await params;
-  const project = await getPublishedProjectBySlug(slug);
+  const [project, allProjects] = await Promise.all([
+    getPublishedProjectBySlug(slug),
+    getPublishedProjects(),
+  ]);
   const stack = getStack(project);
+  const moreProjects = allProjects
+    .filter((item) => item.slug !== project.slug)
+    .slice(0, 2);
 
   return (
     <div className="site-page">
       <SiteHeader />
-      <main className="site-main-narrow" data-page>
-        <article className="article-panel">
-          <p className="page-eyebrow">Project</p>
-          <h1 className="page-title mt-3">
-            {project.title}
-          </h1>
-          <p className="page-lede-lg">
-            {project.summary}
-          </p>
-          <MediaImage
-            className="media-frame mt-8"
-            media={project.coverImage}
+      <main className="site-main-detail" data-page>
+        <article className="blog-detail-shell">
+          <header className="blog-detail-hero">
+            <ArrowLink className="text-lg" direction="left" href="/projects">
+              Back to projects
+            </ArrowLink>
+            <h1 className="page-title mt-14 lg:text-5xl lg:leading-[1.2]">
+              {project.title}
+            </h1>
+            <p className="page-lede-lg mt-6">{project.summary}</p>
+            <ProjectLinks
+              demoUrl={project.demoUrl}
+              repositoryUrl={project.repositoryUrl}
+            />
+          </header>
+          <ProjectVisual
+            className="project-detail-visual"
             priority
-            sizes="(min-width: 768px) 768px, 100vw"
+            project={project}
+            sizes="(min-width: 1440px) 1152px, 100vw"
           />
-          {stack.length > 0 ? (
-            <div className="tag-row mt-6">
-              {stack.map((item) => (
-                <span
-                  className="tag-pill"
-                  key={item}
-                >
-                  {item}
-                </span>
+          <div className="blog-detail-content">
+            <RichText content={project.description} />
+            {stack.length > 0 ? (
+              <div className="blog-detail-footer">
+                <div className="tag-row gap-3">
+                  {stack.map((item) => (
+                    <span className="tag-pill" key={item}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </article>
+        {moreProjects.length > 0 ? (
+          <section className="pt-[clamp(6rem,12vw,12.5rem)]">
+            <div className="section-header">
+              <h2 className="page-title">
+                <span className="block">Keep exploring.</span>
+                <span className="muted-copy block">More things I&apos;ve built.</span>
+              </h2>
+              <ArrowLink href="/projects">See all projects</ArrowLink>
+            </div>
+            <div className="project-grid">
+              {moreProjects.map((item) => (
+                <ProjectCard key={item.id} project={item} />
               ))}
             </div>
-          ) : null}
-          <ProjectLinks
-            demoUrl={project.demoUrl}
-            repositoryUrl={project.repositoryUrl}
-          />
-          <RichText content={project.description} />
-        </article>
+          </section>
+        ) : null}
       </main>
     </div>
   );

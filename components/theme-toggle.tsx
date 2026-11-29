@@ -16,7 +16,7 @@ function SunIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="h-3.5 w-3.5"
+      className="size-[22px]"
       fill="none"
       viewBox="0 0 24 24"
     >
@@ -35,7 +35,7 @@ function MoonIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="h-3.5 w-3.5"
+      className="size-[22px]"
       fill="none"
       viewBox="0 0 24 24"
     >
@@ -74,20 +74,18 @@ export function ThemeToggle() {
     <button
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-checked={isDark}
-      className="theme-toggle"
+      className="circle-button theme-toggle"
       onClick={toggleTheme}
       role="switch"
       suppressHydrationWarning
       type="button"
     >
-      <span
-        aria-hidden="true"
-        className={`theme-toggle-thumb ${
-          isDark ? "theme-toggle-thumb-dark" : ""
-        }`}
-        suppressHydrationWarning
-      >
-        {isDark ? <MoonIcon /> : <SunIcon />}
+      {/* Rotation follows the .dark class on <html>, so it is right on first paint. */}
+      <span aria-hidden="true" className="theme-toggle-icon theme-toggle-moon">
+        <MoonIcon />
+      </span>
+      <span aria-hidden="true" className="theme-toggle-icon theme-toggle-sun">
+        <SunIcon />
       </span>
     </button>
   );

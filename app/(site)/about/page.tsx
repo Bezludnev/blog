@@ -4,17 +4,13 @@ import { AboutBanner } from "@/components/about/about-banner";
 import { AboutHero } from "@/components/about/about-hero";
 import { OutsideWork } from "@/components/about/outside-work";
 import { Reveal } from "@/components/about/reveal";
-import {
-  SelectedWork,
-  type SelectedWorkItem,
-} from "@/components/about/selected-work";
 import { StorySplit } from "@/components/about/story-split";
+import { StrengthsAntiBio } from "@/components/about/strengths-anti-bio";
 import { ValuesSplit } from "@/components/about/values-split";
+import { ArrowLink } from "@/components/arrow-link";
+import { PostCard } from "@/components/post-card";
 import { SiteHeader } from "@/components/site-header";
-import { SocialLinks } from "@/components/social-links";
-import { isMedia } from "@/lib/media";
 import { getRecentPostsForCards } from "@/lib/posts";
-import { getFeaturedProjects } from "@/lib/projects";
 import { canonicalUrl } from "@/lib/seo";
 import {
   getBannerEyebrow,
@@ -60,85 +56,96 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 3600;
 
 export default async function AboutPage() {
-  const [settings, projects, posts] = await Promise.all([
+  const [settings, posts] = await Promise.all([
     getSiteSettings(),
-    getFeaturedProjects(2),
-    getRecentPostsForCards(2),
+    getRecentPostsForCards(3),
   ]);
 
   const name = getSiteName(settings);
-  const headline = getSiteHeadline(settings);
-  const portrait = getPortrait(settings);
-  const focusAreas = getFocusAreas(settings);
-  const currentFocus = getCurrentFocus(settings);
-  const bio = getBioLong(settings) ?? getSiteBio(settings);
+  const bioLong = getBioLong(settings);
   const howIWork = getHowIWork(settings);
   const strengths = getStrengths(settings);
   const notForMe = getNotForMe(settings);
+  const focusAreas = getFocusAreas(settings);
+  const currentFocus = getCurrentFocus(settings);
   const lookingFor = getLookingFor(settings);
   const personal = getPersonal(settings);
-
-  const bannerImage = getBannerImage(settings);
-  const bannerEyebrow = getBannerEyebrow(settings);
-  const bannerHeading = getBannerHeading(settings);
-  const storyImage = getStoryImage(settings);
-
-  const projectCard = (p: (typeof projects)[number]): SelectedWorkItem => ({
-    coverImage: isMedia(p.coverImage) ? p.coverImage : null,
-    href: `/projects/${p.slug}`,
-    kind: "project",
-    title: p.title,
-  });
-  const postCard = (p: (typeof posts)[number]): SelectedWorkItem => ({
-    coverImage: isMedia(p.coverImage) ? p.coverImage : null,
-    href: `/blog/${p.slug}`,
-    kind: "post",
-    title: p.title,
-  });
-
-  const selectedWork: SelectedWorkItem[] = [];
-  if (projects[0]) selectedWork.push(projectCard(projects[0]));
-  if (posts[0]) selectedWork.push(postCard(posts[0]));
-  if (selectedWork.length < 2 && projects[1])
-    selectedWork.push(projectCard(projects[1]));
-  if (selectedWork.length < 2 && posts[1])
-    selectedWork.push(postCard(posts[1]));
 
   return (
     <div className="site-page">
       <SiteHeader />
       <main className="site-main" data-page>
-        <h1 className="page-title">About</h1>
         <AboutHero
-          currentFocus={currentFocus}
-          focusAreas={focusAreas}
-          headline={headline}
-          lookingFor={lookingFor}
+          bio={getSiteBio(settings)}
+          headline={getSiteHeadline(settings)}
           name={name}
-          portrait={portrait}
+          portrait={getPortrait(settings)}
         />
-        <Reveal as="section" className="about-section">
+        <Reveal as="section" className="about-section" id="about-me">
           <AboutBanner
-            eyebrow={bannerEyebrow}
-            heading={bannerHeading}
-            image={bannerImage}
+            eyebrow={getBannerEyebrow(settings)}
+            heading={getBannerHeading(settings)}
+            image={getBannerImage(settings)}
           />
         </Reveal>
-        <Reveal as="section" className="about-section">
-          <StorySplit body={bio} image={storyImage} label="My story" />
-        </Reveal>
-        <Reveal as="section" className="about-section">
-          <ValuesSplit
-            heading="What I value"
-            image={personal?.photos[0] ?? null}
-            items={howIWork}
-            notForMe={notForMe}
-            strengths={strengths}
-          />
-        </Reveal>
-        <Reveal as="section" className="about-section">
-          <SelectedWork items={selectedWork} />
-        </Reveal>
+        {bioLong ? (
+          <Reveal as="section" className="about-section">
+            <StorySplit
+              body={bioLong}
+              image={getStoryImage(settings)}
+              label="How I got here."
+            />
+          </Reveal>
+        ) : null}
+        {howIWork.length > 0 ? (
+          <Reveal as="section" className="about-section">
+            <ValuesSplit
+              heading="Here's how I work."
+              image={personal?.photos[0] ?? null}
+              items={howIWork}
+            />
+          </Reveal>
+        ) : null}
+        {strengths.length > 0 || notForMe.length > 0 ? (
+          <Reveal as="section" className="about-section">
+            <StrengthsAntiBio notForMe={notForMe} strengths={strengths} />
+          </Reveal>
+        ) : null}
+        {currentFocus || lookingFor ? (
+          <Reveal as="section" className="about-section">
+            <div className="home-band">
+              <div className="home-split">
+                <h2 className="page-title">What I&apos;m focused on now.</h2>
+                <div>
+                  {currentFocus ? (
+                    <p className="page-lede">{currentFocus}</p>
+                  ) : null}
+                  {focusAreas.length > 0 ? (
+                    <div className="tag-row mt-8 gap-3">
+                      {focusAreas.map((label) => (
+                        <span
+                          className="tag-pill bg-[var(--site-background)]"
+                          key={label}
+                        >
+                          {label}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+              {lookingFor ? (
+                <>
+                  <hr className="home-band-rule" />
+                  <div className="home-split items-center">
+                    <p className="page-lede-lg">{lookingFor}</p>
+                    <ArrowLink href="/contact">Get in touch</ArrowLink>
+                  </div>
+                </>
+              ) : null}
+            </div>
+          </Reveal>
+        ) : null}
         {personal ? (
           <Reveal as="section" className="about-section">
             <OutsideWork
@@ -148,9 +155,19 @@ export default async function AboutPage() {
             />
           </Reveal>
         ) : null}
-        <div className="content-panel mt-10">
-          <SocialLinks links={settings.socialLinks} />
-        </div>
+        {posts.length > 0 ? (
+          <Reveal as="section" className="about-section">
+            <div className="section-header">
+              <h2 className="page-title">Have a look at my writing.</h2>
+              <ArrowLink href="/blog">See the full blog</ArrowLink>
+            </div>
+            <div className="post-grid">
+              {posts.map((post) => (
+                <PostCard key={post.id} post={post} />
+              ))}
+            </div>
+          </Reveal>
+        ) : null}
       </main>
     </div>
   );
