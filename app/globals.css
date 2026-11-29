@@ -408,9 +408,6 @@ body {
     padding-top: 2.5rem;
   }
 
-  .list-panel {
-    border-top: 1px solid var(--line);
-  }
 
   .post-grid {
     display: grid;
@@ -565,10 +562,6 @@ body {
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
 
-  .card-item {
-    border-bottom: 1px solid var(--line);
-    padding: 2.5rem 0;
-  }
 
   .card-title {
     color: var(--site-foreground);
@@ -583,22 +576,8 @@ body {
     }
   }
 
-  .profile-section-title {
-    color: var(--site-foreground);
-    font-size: 1.5rem;
-    font-weight: 500;
-  }
 
-  .title-link {
-    color: inherit;
-    text-decoration: none;
-  }
 
-  .title-link:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.18em;
-  }
 
   .body-copy {
     color: var(--site-foreground);
@@ -1665,7 +1644,7 @@ body {
   text-decoration-thickness: 0.04em;
   text-underline-offset: 0.15em;
 }
-.contact-row {
+.link-row {
   align-items: center;
   border-top: 1px solid var(--line);
   color: var(--site-foreground);
@@ -1675,7 +1654,7 @@ body {
   text-decoration: none;
 }
 /* Label and url wrap inside; the arrow circle stays on the right. */
-.contact-row-text {
+.link-row-text {
   align-items: baseline;
   display: flex;
   flex: 1 1 auto;
@@ -1683,19 +1662,40 @@ body {
   gap: 0.5rem 3rem;
   min-width: 0;
 }
-.contact-row-label {
+.link-row-title {
   flex: 1 1 12rem;
   font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.25;
 }
-.contact-row-url {
+.link-row-meta {
   color: var(--site-muted);
   flex: 1 1 16rem;
   font-size: 1.125rem;
   overflow-wrap: anywhere;
 }
-.contact-row:hover .circle-button {
+.link-row:hover .circle-button {
   border-color: var(--site-foreground);
 }
-.contact-row:hover [data-arrow="external"] {
+.link-row:hover [data-arrow="external"] {
   transform: translate(3px, -3px);
+}
+.link-row:hover [data-arrow="right"] {
+  transform: translateX(4px);
+}
+
+/* ===== Start here ===== */
+.start-row-index {
+  align-self: flex-start;
+  color: var(--site-faint);
+  flex: 0 0 auto;
+  padding-top: 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+}
+.start-row-note {
+  color: var(--site-muted);
+  flex-basis: 100%;
+  font-size: 1.125rem;
+  line-height: 1.6;
 }

@@ -36,14 +36,14 @@ export function SocialLinks({ links }: Props) {
         {validLinks.map((link) => (
           <li key={`${link.label}-${link.url}`}>
             <a
-              className="contact-row"
+              className="link-row"
               href={link.url}
               rel="noreferrer"
               target="_blank"
             >
-              <span className="contact-row-text">
-                <span className="contact-row-label">{link.label}</span>
-                <span className="contact-row-url">
+              <span className="link-row-text">
+                <span className="link-row-title">{link.label}</span>
+                <span className="link-row-meta">
                   {link.url.replace(/^https?:\/\/(www\.)?/, "")}
                 </span>
               </span>

@@ -249,3 +249,40 @@ export function MailIllustration() {
     </svg>
   );
 }
+
+export function SignpostIllustration() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="block h-auto w-full stroke-[var(--site-foreground)]"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 560 520"
+    >
+      <ellipse className={SURFACE} cx="280" cy="470" rx="170" ry="24" stroke="none" />
+      <path className={FAINT} d="M90 450q95-34 190 0t190 0" strokeDasharray="6 10" />
+      <Float>
+        <rect className={BG} height="320" rx="6" width="24" x="268" y="120" />
+        <circle className="fill-[var(--site-foreground)]" cx="280" cy="112" r="14" stroke="none" />
+        <polygon className={BG} points="292,150 440,150 470,185 440,220 292,220" />
+        <path className={FAINT} d="M315 185h95" strokeWidth="6" />
+        <polygon className="fill-[var(--bubble)]" points="268,250 140,250 110,285 140,320 268,320" />
+        <path className="stroke-[var(--bubble-foreground)]" d="M160 285h85" strokeWidth="6" />
+      </Float>
+      <Float delay={-3}>
+        <path
+          className={BG}
+          d="M460 300a26 26 0 0 1 26 26c0 20-26 46-26 46s-26-26-26-46a26 26 0 0 1 26-26z"
+        />
+        <circle className="fill-[var(--site-foreground)]" cx="460" cy="326" r="8" stroke="none" />
+      </Float>
+      <path className={FAINT} d="M100 160v22M89 171h22M480 100v20M470 110h20" />
+      <g className="fill-[var(--site-faint)]" stroke="none">
+        <circle cx="150" cy="390" r="5" />
+        <circle cx="400" cy="80" r="5" />
+      </g>
+    </svg>
+  );
+}
