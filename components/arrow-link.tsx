@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-type Direction = "down" | "left" | "right";
+type Direction = "down" | "external" | "left" | "right";
 
 const ARROW_PATHS: Record<Direction, string> = {
   down: "M12 5v14M6 13l6 6 6-6",
+  external: "M7 17 17 7M8 7h9v9",
   left: "M19 12H5M11 6l-6 6 6 6",
   right: "M5 12h14M13 6l6 6-6 6",
 };
@@ -44,8 +45,8 @@ export function ArrowLink({
   direction = "right",
   href,
 }: ArrowLinkProps) {
-  // Left and down arrows lead the label, a right arrow follows it.
-  const leading = direction !== "right";
+  // Left and down arrows lead the label, the others follow it.
+  const leading = direction === "left" || direction === "down";
   const circle = <ArrowCircle direction={direction} />;
 
   return (

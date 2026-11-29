@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
+import { ArrowLink } from "@/components/arrow-link";
+import { MailIllustration } from "@/components/illustrations";
 import { SiteHeader } from "@/components/site-header";
 import { SocialLinks } from "@/components/social-links";
 import { canonicalUrl } from "@/lib/seo";
@@ -29,35 +30,49 @@ export default async function ContactPage() {
     <div className="site-page">
       <SiteHeader />
       <main className="site-main" data-page>
-        <h1 className="page-title">Contact</h1>
-        <p className="page-lede">
-          The simplest way to get in touch for project, writing, or engineering
-          conversations.
-        </p>
-        <div className="content-panel mt-8">
-          {contactEmail ? (
-            <a
-              className="text-link text-lg font-medium underline"
-              href={`mailto:${contactEmail}`}
-            >
-              {contactEmail}
-            </a>
-          ) : (
-            <p className="muted-copy max-w-2xl leading-8">
-              No public contact email is configured yet. Use the available
-              social links below if they are configured.
+        <section className="home-split items-center">
+          <div>
+            <h1 className="page-title">Contact me directly.</h1>
+            <p className="page-lede mt-4">
+              The simplest way to get in touch for project, writing, or
+              engineering conversations.
             </p>
-          )}
+          </div>
+          <div className="pop mx-auto w-full max-w-[32rem]">
+            <MailIllustration />
+          </div>
+        </section>
+
+        <section className="mt-24">
+          <div className="home-band">
+            <p className="text-lg">Email</p>
+            {contactEmail ? (
+              <a className="contact-email" href={`mailto:${contactEmail}`}>
+                {contactEmail}
+              </a>
+            ) : (
+              <p className="page-lede-lg mt-6 max-w-2xl">
+                No public contact email is configured yet. Use the links below
+                if they are configured.
+              </p>
+            )}
+          </div>
+        </section>
+
+        <section className="mt-24">
           <SocialLinks links={settings.socialLinks} />
-        </div>
-        <div className="action-row mt-10">
-          <Link className="action-link action-secondary" href="/about">
-            About
-          </Link>
-          <Link className="action-link action-primary" href="/projects">
-            View projects
-          </Link>
-        </div>
+        </section>
+
+        <section className="section-header mt-24 mb-0">
+          <h2 className="page-title">
+            <span className="block">Not ready to write yet?</span>
+            <span className="muted-copy block">Get to know me first.</span>
+          </h2>
+          <div className="flex flex-wrap gap-x-12 gap-y-6">
+            <ArrowLink href="/about">About me</ArrowLink>
+            <ArrowLink href="/projects">View projects</ArrowLink>
+          </div>
+        </section>
       </main>
     </div>
   );

@@ -205,3 +205,47 @@ export function BookmarksIllustration() {
     </svg>
   );
 }
+
+export function MailIllustration() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="block h-auto w-full stroke-[var(--site-foreground)]"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 560 520"
+    >
+      <ellipse className={SURFACE} cx="280" cy="470" rx="170" ry="24" stroke="none" />
+      <Float>
+        <rect className={BG} height="180" rx="18" width="280" x="140" y="200" />
+        <path d="M146 210l134 96 134-96" />
+        <path className={FAINT} d="M146 372l96-78M414 372l-96-78" />
+      </Float>
+      <Float delay={-3}>
+        <path className={FAINT} d="M300 170c-40 10-70 0-90-20" strokeDasharray="6 8" />
+        <polygon className="fill-[var(--bubble)]" points="380,150 500,96 452,196 436,160" />
+        <path className="stroke-[var(--bubble-foreground)]" d="M436 160l64-64" />
+      </Float>
+      <Float delay={-1.5}>
+        <circle className={BG} cx="120" cy="130" r="36" />
+        <text
+          className="fill-[var(--site-foreground)]"
+          fontSize="38"
+          stroke="none"
+          textAnchor="middle"
+          x="120"
+          y="143"
+        >
+          @
+        </text>
+      </Float>
+      <path className={FAINT} d="M480 300v20M470 310h20M90 330v22M79 341h22" />
+      <g className="fill-[var(--site-faint)]" stroke="none">
+        <circle cx="470" cy="420" r="5" />
+        <circle cx="240" cy="110" r="5" />
+      </g>
+    </svg>
+  );
+}

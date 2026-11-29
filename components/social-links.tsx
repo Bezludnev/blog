@@ -1,3 +1,5 @@
+import { ArrowCircle } from "./arrow-link";
+
 export type SocialLink = {
   label?: null | string;
   url?: null | string;
@@ -28,18 +30,28 @@ export function SocialLinks({ links }: Props) {
   }
 
   return (
-    <div className="action-row mt-5">
-      {validLinks.map((link) => (
-        <a
-          className="action-link-compact action-secondary"
-          href={link.url}
-          key={`${link.label}-${link.url}`}
-          rel="noreferrer"
-          target="_blank"
-        >
-          {link.label}
-        </a>
-      ))}
-    </div>
+    <>
+      <h2 className="mb-6 text-lg font-medium">Elsewhere</h2>
+      <ul className="note-list">
+        {validLinks.map((link) => (
+          <li key={`${link.label}-${link.url}`}>
+            <a
+              className="contact-row"
+              href={link.url}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span className="contact-row-text">
+                <span className="contact-row-label">{link.label}</span>
+                <span className="contact-row-url">
+                  {link.url.replace(/^https?:\/\/(www\.)?/, "")}
+                </span>
+              </span>
+              <ArrowCircle direction="external" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
