@@ -167,3 +167,41 @@ export function WorkbenchIllustration() {
     </svg>
   );
 }
+
+export function BookmarksIllustration() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="block h-auto w-full stroke-[var(--site-foreground)]"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 560 520"
+    >
+      <ellipse className={SURFACE} cx="280" cy="470" rx="170" ry="24" stroke="none" />
+      <Float delay={-2}>
+        <rect className={BG} height="120" rx="28" width="270" x="100" y="120" />
+        <g transform="rotate(-45 160 180)">
+          <rect height="20" rx="10" width="34" x="132" y="170" />
+          <rect height="20" rx="10" width="34" x="154" y="170" />
+        </g>
+        <path className={FAINT} d="M205 160h110" strokeWidth="4" />
+        <path d="M205 190h135" strokeWidth="6" />
+        <path className={FAINT} d="M205 214h80" strokeWidth="4" />
+      </Float>
+      <Float delay={-4}>
+        <rect className="fill-[var(--bubble)]" height="100" rx="28" stroke="none" width="260" x="200" y="280" />
+        <path className="stroke-[var(--bubble-foreground)]" d="M232 315h170M232 345h115" strokeWidth="5" />
+      </Float>
+      <Float>
+        <path className="fill-[var(--site-foreground)]" d="M425 70h46v86l-23-17-23 17z" />
+      </Float>
+      <path className={FAINT} d="M80 300v20M70 310h20M500 230v22M489 241h22" />
+      <g className="fill-[var(--site-faint)]" stroke="none">
+        <circle cx="140" cy="390" r="5" />
+        <circle cx="300" cy="90" r="5" />
+      </g>
+    </svg>
+  );
+}

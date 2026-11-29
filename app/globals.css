@@ -609,10 +609,6 @@ body {
     color: var(--site-foreground);
   }
 
-  .accent-note {
-    border-left: 1px solid var(--line);
-    padding-left: 1rem;
-  }
 
   .rich-code {
     @apply rounded px-1 py-0.5 text-sm;
@@ -1598,4 +1594,62 @@ body {
   .blink {
     animation: none;
   }
+}
+
+/* ===== Notes ===== */
+.note-list {
+  border-bottom: 1px solid var(--line);
+}
+.note-row {
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 6rem;
+  padding: 3.5rem 0;
+}
+.note-row-main {
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+.note-row-aside {
+  display: flex;
+  flex: 1 1 18rem;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.note-row-meta {
+  color: var(--site-muted);
+  font-size: 1rem;
+}
+.note-row-title {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.25;
+  margin-top: 0.75rem;
+}
+.note-row-title a {
+  color: var(--site-foreground);
+  text-decoration: none;
+}
+.note-row-title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+.note-row-title svg {
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  vertical-align: 0.05em;
+}
+.note-row-title a:hover svg {
+  transform: translate(3px, -3px);
+}
+.note-row-summary {
+  color: var(--site-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-top: 1rem;
+  max-width: 40em;
 }

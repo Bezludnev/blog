@@ -10,7 +10,7 @@ function formatDate(value?: null | string) {
   if (!value) return "Unpublished";
 
   return new Intl.DateTimeFormat("en", {
-    dateStyle: "medium",
+    dateStyle: "long",
   }).format(new Date(value));
 }
 
@@ -23,43 +23,52 @@ function getTags(item: CuratedLink) {
 export function CuratedLinkCard({ item }: { item: CuratedLink }) {
   const tags = getTags(item);
   const type = isCuratedLinkType(item.type) ? item.type : "other";
+  const meta = [getCuratedLinkTypeLabel(type), item.source, formatDate(item.publishedAt)]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
-    <article className="card-item">
-      <div className="meta-copy flex flex-wrap items-center gap-3">
-        <span>{getCuratedLinkTypeLabel(type)}</span>
-        {item.source ? <span>{item.source}</span> : null}
-        <span>{formatDate(item.publishedAt)}</span>
-      </div>
-      <h2 className="card-title mt-2">
-        <a
-          className="title-link"
-          href={item.url}
-          rel="noreferrer"
-          target="_blank"
-        >
-          {item.title}
-        </a>
-      </h2>
-      <p className="muted-copy mt-3 max-w-2xl">
-        {item.summary}
-      </p>
-      {item.note ? (
-        <p className="body-copy accent-note mt-3 max-w-2xl">
-          {item.note}
-        </p>
-      ) : null}
-      {tags.length > 0 ? (
-        <div className="tag-row mt-4">
-          {tags.map((tag) => (
-            <Link
-              className="tag-pill"
-              href={`/tags/${tag.slug}`}
-              key={tag.id}
+    <article className="note-row">
+      <div className="note-row-main">
+        <p className="note-row-meta">{meta}</p>
+        <h2 className="note-row-title">
+          <a href={item.url} rel="noreferrer" target="_blank">
+            {item.title}
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+              width="20"
             >
-              {tag.name}
-            </Link>
-          ))}
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+        </h2>
+        {item.summary ? (
+          <p className="note-row-summary">{item.summary}</p>
+        ) : null}
+        {tags.length > 0 ? (
+          <div className="tag-row mt-6 gap-3">
+            {tags.map((tag) => (
+              <Link
+                className="tag-pill"
+                href={`/tags/${tag.slug}`}
+                key={tag.id}
+              >
+                {tag.name.toLowerCase()}
+              </Link>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      {item.note ? (
+        <div className="note-row-aside">
+          <p className="note-bubble-reply">{item.note}</p>
         </div>
       ) : null}
     </article>
