@@ -3,48 +3,26 @@ import Link from "next/link";
 
 import type { Media } from "@/payload-types";
 
+import { ArrowLink } from "@/components/arrow-link";
 import { MediaImage } from "@/components/media-image";
 
-import { FloatCard } from "./float-card";
-import { Parallax } from "./parallax";
-
 type Props = {
-  currentFocus: null | string;
-  focusAreas: string[];
+  bio: string;
   headline: string;
-  lookingFor: null | string;
   name: string;
   portrait: Media | null;
 };
 
-export function AboutHero({
-  currentFocus,
-  focusAreas,
-  headline,
-  lookingFor,
-  name,
-  portrait,
-}: Props) {
+const PORTRAIT_SIZES = "(min-width: 960px) 26rem, 100vw";
+
+export function AboutHero({ bio, headline, name, portrait }: Props) {
   return (
-    <FloatCard className="about-hero" lift={4}>
+    <section className="about-hero">
       <div className="about-hero-text">
-        <p className="about-eyebrow">About</p>
-        <h2 className="about-hero-name">Hi, I&apos;m {name}</h2>
-        <p className="about-hero-headline">{headline}</p>
-        {focusAreas.length > 0 ? (
-          <div className="about-chips">
-            {focusAreas.map((label) => (
-              <span className="tag-pill" key={label}>
-                {label}
-              </span>
-            ))}
-          </div>
-        ) : null}
-        {currentFocus ? (
-          <div>
-            <span className="about-now">Now · {currentFocus}</span>
-          </div>
-        ) : null}
+        <h1 className="page-title">
+          Hi, I&apos;m {name}. {headline}
+        </h1>
+        <p className="page-lede-lg mt-6">{bio}</p>
         <div className="about-hero-actions">
           <Link className="action-link action-primary" href="/projects">
             View projects
@@ -53,29 +31,29 @@ export function AboutHero({
             Contact
           </Link>
         </div>
-        {lookingFor ? <p className="about-hero-looking">{lookingFor}</p> : null}
+        <ArrowLink className="mt-16" direction="down" href="#about-me">
+          Get to know more about me
+        </ArrowLink>
       </div>
-      <Parallax speed={6}>
-        {portrait ? (
-          <MediaImage
-            className="about-portrait"
-            media={portrait}
+      {portrait ? (
+        <MediaImage
+          className="about-portrait pop"
+          media={portrait}
+          priority
+          sizes={PORTRAIT_SIZES}
+        />
+      ) : (
+        <div className="about-portrait pop">
+          <Image
+            alt={name}
+            className="object-cover"
+            fill
             priority
-            sizes="(min-width: 720px) 220px, 160px"
+            sizes={PORTRAIT_SIZES}
+            src="/photo_author.png"
           />
-        ) : (
-          <div className="about-portrait">
-            <Image
-              alt={name}
-              className="object-cover"
-              fill
-              priority
-              sizes="(min-width: 720px) 220px, 160px"
-              src="/photo_author.png"
-            />
-          </div>
-        )}
-      </Parallax>
-    </FloatCard>
+        </div>
+      )}
+    </section>
   );
 }

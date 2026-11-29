@@ -2,9 +2,6 @@ import type { Media } from "@/payload-types";
 
 import { MediaImage } from "@/components/media-image";
 
-import { FloatCard } from "./float-card";
-import { Parallax } from "./parallax";
-
 type Props = {
   body: null | string;
   heading: null | string;
@@ -16,32 +13,37 @@ export function OutsideWork({ body, heading, photos }: Props) {
     return null;
   }
 
+  const [cover, ...thumbs] = photos;
+
   return (
-    <div className="about-outside">
-      <FloatCard className="about-outside-text" lift={4}>
-        <h2 className="about-section-title">{heading ?? "Outside work"}</h2>
-        {body ? <p className="about-section-body">{body}</p> : null}
-      </FloatCard>
-      {photos.length > 0 ? (
-        <div className="about-outside-photos">
-          {photos.map((photo, index) => {
-            const image = (
-              <MediaImage
-                className="about-outside-photo"
-                media={photo}
-                sizes="144px"
-              />
-            );
-            return index === 0 ? (
-              <Parallax key={photo.id} speed={4}>
-                {image}
-              </Parallax>
-            ) : (
-              <div key={photo.id}>{image}</div>
-            );
-          })}
-        </div>
+    <div className="home-split items-center">
+      {cover ? (
+        <MediaImage
+          className="about-outside-photo"
+          media={cover}
+          sizes="(min-width: 960px) 36rem, 100vw"
+        />
       ) : null}
+      <div>
+        <h2 className="page-title">{heading ?? "Outside work"}</h2>
+        {body ? (
+          <p className="muted-copy mt-8 max-w-[34em] text-lg leading-relaxed">
+            {body}
+          </p>
+        ) : null}
+        {thumbs.length > 0 ? (
+          <div className="about-outside-thumbs">
+            {thumbs.map((photo) => (
+              <MediaImage
+                className="about-outside-thumb"
+                key={photo.id}
+                media={photo}
+                sizes="96px"
+              />
+            ))}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

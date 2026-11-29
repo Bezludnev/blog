@@ -10,11 +10,14 @@ export function StrengthsAntiBio({ notForMe, strengths }: Props) {
 
   return (
     <>
-      <h2 className="about-section-title">Strengths &amp; what&apos;s not for me</h2>
+      <h2 className="page-title">
+        <span className="block">Where I do my best work.</span>
+        <span className="muted-copy block">And what isn&apos;t for me.</span>
+      </h2>
       <div className="about-contrast">
         {strengths.length > 0 ? (
-          <div className="about-contrast-col">
-            <p className="about-contrast-heading">Where I&apos;m strongest</p>
+          <div>
+            <h3 className="about-contrast-heading">Where I&apos;m strongest</h3>
             <ul className="about-contrast-list">
               {strengths.map((text) => (
                 <li className="about-contrast-item" data-kind="yes" key={text}>
@@ -25,8 +28,8 @@ export function StrengthsAntiBio({ notForMe, strengths }: Props) {
           </div>
         ) : null}
         {notForMe.length > 0 ? (
-          <div className="about-contrast-col">
-            <p className="about-contrast-heading">Not for me</p>
+          <div>
+            <h3 className="about-contrast-heading">Not for me</h3>
             <ul className="about-contrast-list">
               {notForMe.map((text) => (
                 <li className="about-contrast-item" data-kind="no" key={text}>
