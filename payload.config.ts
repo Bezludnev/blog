@@ -19,13 +19,14 @@ import { SiteSettings } from "./globals/SiteSettings.ts";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
-const databaseUri = process.env.DATABASE_URI;
+// On Vercel the MongoDB Atlas integration provides MONGODB_URI.
+const databaseUri = process.env.DATABASE_URI || process.env.MONGODB_URI;
 const payloadSecret = process.env.PAYLOAD_SECRET;
 const blobReadWriteToken = process.env.BLOB_READ_WRITE_TOKEN;
 const isVercel = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
 
 if (!databaseUri) {
-  throw new Error("DATABASE_URI is required");
+  throw new Error("DATABASE_URI or MONGODB_URI is required");
 }
 
 if (!payloadSecret) {
@@ -57,6 +58,8 @@ export default buildConfig({
   ],
   db: mongooseAdapter({
     url: databaseUri,
+    // The Atlas MONGODB_URI has no database name, so mongoose would use "test".
+    connectOptions: { dbName: "blog" },
   }),
   editor: lexicalEditor(),
   globals: [SiteSettings, StartHere],
