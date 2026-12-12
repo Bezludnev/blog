@@ -12,6 +12,8 @@ services:
       - mongo
     env_file:
       - .env
+    environment:
+      DATABASE_URI: mongodb://mongo:27017/blog
     logging:
       driver: json-file
       options:
@@ -22,6 +24,7 @@ services:
   # Use mongodb://127.0.0.1:27017/blog when Next.js runs on the host machine.
   mongo:
     image: mongo:8.2.9
+    restart: unless-stopped
     ports:
       - "27017:27017"
     command:
